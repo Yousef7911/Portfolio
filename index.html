@@ -2,212 +2,612 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Yousef Ismail Portfolio</title>
-    <link rel="shortcut icon" type="x-icon" href="Media/Main/icon.png">
+    <!-- dashboard:site -->
+    <title>Yousef Ismail | Game Developer Portfolio</title>
+    <link rel="canonical" href="https://yousef-ismail-portfolio.vercel.app/">
+    <meta name="description" content="Yousef Ismail, game developer with 5+ years in Unity, building VR training simulations, digital twins and multiplayer games for Meta Quest, PC and mobile.">
+    <meta name="author" content="Yousef Ismail">
+    <meta name="theme-color" content="#070d1a" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f5f7fb" media="(prefers-color-scheme: light)">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Yousef Ismail | Game Developer Portfolio">
+    <meta property="og:description" content="VR training simulations, digital twins and multiplayer games built with Unity for Meta Quest, PC and mobile.">
+    <meta property="og:image" content="https://yousef-ismail-portfolio.vercel.app/Media/Main/home.png">
+    <meta property="og:url" content="https://yousef-ismail-portfolio.vercel.app/">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- /dashboard:site -->
+    <link rel="icon" type="image/png" href="Media/Main/icon.png">
+    <script>
+        // Apply the saved or system theme before first paint to avoid a flash
+        (function () {
+            let theme
+            try { theme = localStorage.getItem('theme') } catch (e) {}
+            if (theme !== 'light' && theme !== 'dark') {
+                theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+            }
+            document.documentElement.dataset.theme = theme
+        })()
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.css" integrity="sha512-kJlvECunwXftkPwyvHbclArO8wszgBGisiLeuDFwNM8ws+wKIw0sv1os3ClWZOcrEB2eRXULYUsm8OVRGJKwGA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="CSS/forge-showcase.css">
 </head>
 <body>
+<a href="#main" class="skip-link">Skip to content</a>
+
 <header class="header">
-    <a href="#home" class="logo">Portfolio.</a>
-    <i class="ri-menu-4-fill" id="menu-icon"></i>
-    <nav class="navbar">
+    <a href="#home" class="logo">Portfolio<span>.</span></a>
+    <nav class="navbar" id="navbar" aria-label="Main navigation">
         <a href="#home">Home</a>
         <a href="#about">About</a>
         <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
+        <a href="#forge">FORGE</a>
         <a href="#projects">Projects</a>
         <a href="#contact">Contact</a>
     </nav>
+    <div class="header-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to light theme">
+            <i class="ri-sun-line icon-sun" aria-hidden="true"></i>
+            <i class="ri-moon-line icon-moon" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="icon-btn" id="menu-icon" aria-label="Open navigation" aria-controls="navbar" aria-expanded="false">
+            <i class="ri-menu-4-fill" aria-hidden="true"></i>
+        </button>
+    </div>
 </header>
 
+<main id="main">
 <section class="home" id="home">
+    <!-- dashboard:home -->
     <div class="home-content">
-        <h3>Hello My Name is</h3>
-        <br>
+        <p class="eyebrow">Hello My Name is</p>
         <h1>Yousef Ismail</h1>
-        <br>
-        <h3>I'm a <span class="text-animate">Game Developer</span></h3>
-        <br>
-        <p>
-            Game developer with over 4 years of hands-on experience building interactive and scalable game systems.
-            <br>
-            Currently working with Genesis Creations S.A.E on real world production projects.
+        <h2 class="home-role">I'm a <span class="text-animate">Game Developer</span></h2>
+        <p class="home-text">
+            <span>With 5+ years of hands-on Unity and C# experience, currently building production VR, digital twin, and multiplayer projects for Meta Quest, PC, and mobile at Genesis Creations S.A.E.</span>
+            <span>Creator of FORGE, a reusable Unity framework of 34 core systems with full Netcode for GameObjects multiplayer and Unity Gaming Services layers. Ships for Meta Quest, PC, and mobile, from multiplayer classrooms and digital twins to games.</span>
         </p>
-        <div class="contact-links">
-            <a href="https://www.linkedin.com/in/yousef-ismail-7918b1242/" target="_blank"><i class='bx bxl-linkedin'></i></a>
-            <a href="https://github.com/Yousef7911" target="_blank"><i class='bx bxl-github'></i></a>
+        <div class="home-actions">
+            <a class="btn" href="Yousef Ismail CV.pdf" target="_blank" rel="noopener">
+                <i class="ri-download-2-line" aria-hidden="true"></i> Download CV
+            </a>
+            <a class="btn btn-outline" href="#projects">View Projects</a>
         </div>
-        <a class="btn" href="Yousef Ismail CV.pdf" target="_blank">Download CV</a>
+        <div class="contact-links">
+            <a href="https://www.linkedin.com/in/yousef-ismail-7918b1242/" target="_blank" rel="noopener" aria-label="LinkedIn profile"><i class="ri-linkedin-fill" aria-hidden="true"></i></a>
+        </div>
     </div>
     <div class="home-img">
-        <img src="Media/Main/home.png" alt="">
+        <img src="Media/Main/home.png" alt="YI game controller logo" fetchpriority="high">
     </div>
+    <!-- /dashboard:home -->
 </section>
 
 <section class="about" id="about">
+    <!-- dashboard:about -->
     <h2 class="section-title">About <span>Me</span></h2>
     <div class="about-img">
-        <img src="Media/Main/about.jpg" alt="">
-        <span class="circle-spin"></span>
+        <img src="Media/Main/about.jpg" alt="Portrait of Yousef Ismail" loading="lazy">
+        <span class="circle-spin" aria-hidden="true"></span>
     </div>
     <div class="about-content">
         <h3>Game Developer</h3>
         <p>
-            with 4+ years of hands-on experience building gameplay systems, AI driven mechanics, and fun to play experiences.
+            with 5+ years of turning ambitious ideas into polished, production-ready experiences, from games to VR training and real-time digital twins.
             <br>
-            Experienced in designing and implementing competitive gameplay logic and performance conscious systems for real time games.
+            Built a VR sterile-compounding cleanroom trainer, the first of its kind in Canada, alongside firearms, emergency-response and land-navigation simulators for Meta Quest and PC.
             <br>
-            Strong foundation in clean code practices gameplay programming and iterative development within production pipelines.
+            Architected FORGE, a reusable Unity framework of 34 core systems with full multiplayer and Unity Gaming Services layers, packaged as four Asset Store products, then used it to develop a complete multiplayer game in about 5.5 hours.
             <br>
-            Proven ability to take features from concept to polished implementation across multiple projects.
+            Brings real-world data to life, streaming live infrastructure data over REST and WebSocket into interactive digital twins and connected training systems.
             <br>
-            Skilled in Unity C#,AI logic, event driven architecture and gameplay optimization.
+            Writes clean, event-driven, performance-conscious code and owns features end to end, from technical design to polished release.
         </p>
+        <ul class="about-stats">
+            <li><strong data-count="5" data-suffix="+">5+</strong><span>Years Experience</span></li>
+            <li><strong data-count="12" id="projectCount">12</strong><span>Featured Projects</span></li>
+            <li><strong data-count="2">2</strong><span>Game Engines</span></li>
+        </ul>
     </div>
+    <!-- /dashboard:about -->
 </section>
 
 <section id="experience">
+    <!-- dashboard:experience -->
     <h2 class="section-title">Work <span>Experience</span></h2>
     <div class="timeline">
-        <div class="card">
+        <article class="card">
             <h3>Junior Game Developer</h3>
             <span>Genesis Creations S.A.E | Hybrid</span>
-            <p>February 2026 - Present<br>Working on production ready gameplay systems performance optimization and feature development for live projects</p>
-        </div>
-        <div class="card">
+            <p>February 2026 - Present<br>Building production VR training simulations, digital twins and multiplayer experiences for Meta Quest, PC and mobile, from gameplay systems and live REST and WebSocket integrations to performance optimization</p>
+        </article>
+        <article class="card">
             <h3>Game Developer Intern</h3>
             <span>Genesis Creations S.A.E | Hybrid</span>
-            <p>August 2025 - January 2026<br>Gameplay programming tools development and rapid prototyping</p>
-        </div>
-        <div class="card">
+            <p>August 2025 - January 2026<br>Gameplay programming, tools development and rapid prototyping for VR and game projects, then moved into a full-time role</p>
+        </article>
+        <article class="card">
             <h3>Game Developer Intern</h3>
             <span>NeuronetiX | Remote</span>
             <p>August 2024 - October 2024<br>Gameplay mechanics implementation and core loop support</p>
-        </div>
+        </article>
     </div>
+    <!-- /dashboard:experience -->
 </section>
 
 <section id="education">
+    <!-- dashboard:education -->
     <h2 class="section-title">Education</h2>
     <div class="timeline">
-        <div class="card">
+        <article class="card">
             <h3>Bachelor of Computer Science</h3>
             <span>Arab Open University</span>
             <p>Computer and Information Sciences<br>September 2021 - June 2025<br>Grade Very Good</p>
-        </div>
-        <div class="card">
+        </article>
+        <article class="card">
             <h3>Bachelor of Computer Science</h3>
             <span>The Open University UK</span>
             <p>Computer and Information Sciences<br>September 2021 - June 2025<br>Second Class Honors 1st Division</p>
-        </div>
+        </article>
     </div>
+    <!-- /dashboard:education -->
 </section>
 
 <section id="certifications">
+    <!-- dashboard:certifications -->
     <h2 class="section-title"><span>Certifications</span></h2>
     <div class="timeline">
-        <div class="card">
+        <article class="card">
             <h3>2D Game Development Using Unity Game Engine</h3>
             <span>Information Technology Institute</span>
             <p>August 2024</p>
-        </div>
-        <div class="card">
+        </article>
+        <article class="card">
             <h3>Ultimate Unity Overview (70+ Tools and Features Explained)</h3>
             <span>Udemy | Code Monkey</span>
             <p>July 2024</p>
-        </div>
+        </article>
     </div>
+    <!-- /dashboard:certifications -->
 </section>
 
 <section id="skills">
+    <!-- dashboard:skills -->
     <h2 class="section-title">Technical <span>Skills</span></h2>
     <div class="skills-grid">
         <div class="skill-group">
-            <h3>Programming Languages</h3>
+            <h3><i class="ri-code-s-slash-line" aria-hidden="true"></i>Programming Languages</h3>
             <div class="skill-items">
                 <div class="skill">C#</div>
                 <div class="skill">C++</div>
             </div>
         </div>
         <div class="skill-group">
-            <h3>Game Engines</h3>
+            <h3><i class="ri-gamepad-line" aria-hidden="true"></i>Game Engines</h3>
             <div class="skill-items">
                 <div class="skill">Unity Engine</div>
                 <div class="skill">Unreal Engine</div>
             </div>
         </div>
         <div class="skill-group">
-            <h3>Network Solutions</h3>
+            <h3><i class="ri-tools-line" aria-hidden="true"></i>Unity Tools</h3>
             <div class="skill-items">
-                <div class="skill">Unity Netcode for GameObjects</div>
-                <div class="skill">Unity Netcode for Entities</div>
-                <div class="skill">Unreal Replication</div>
-            </div>
-        </div>
-        <div class="skill-group">
-            <h3>Unity Tools</h3>
-            <div class="skill-items">
-                <div class="skill">UGUI</div>
                 <div class="skill">Scriptable Objects</div>
+                <div class="skill">UI Toolkit</div>
+                <div class="skill">UGUI</div>
+                <div class="skill">Input System</div>
+                <div class="skill">Addressables</div>
                 <div class="skill">Cinemachine</div>
-                <div class="skill">Localization Tables</div>
                 <div class="skill">Timeline</div>
+                <div class="skill">Localization Tables</div>
                 <div class="skill">ML-Agents</div>
                 <div class="skill">DOTS</div>
             </div>
         </div>
         <div class="skill-group">
-            <h3>Unreal Tools</h3>
+            <h3><i class="ri-hammer-line" aria-hidden="true"></i>Unreal Tools</h3>
             <div class="skill-items">
-                <div class="skill">UMG</div>
                 <div class="skill">Data Assets</div>
+                <div class="skill">UMG</div>
+                <div class="skill">Sequencer</div>
                 <div class="skill">Localization Dashboard</div>
                 <div class="skill">State Tree</div>
-                <div class="skill">Sequencer</div>
             </div>
         </div>
         <div class="skill-group">
-            <h3>Backend (Unity Gaming Services)</h3>
+            <h3><i class="ri-global-line" aria-hidden="true"></i>Networking &amp; Integration</h3>
+            <div class="skill-items">
+                <div class="skill">Unity Netcode for GameObjects</div>
+                <div class="skill">Unity Netcode for Entities</div>
+                <div class="skill">Distributed Authority</div>
+                <div class="skill">Unreal Replication</div>
+                <div class="skill">Unity Relay</div>
+                <div class="skill">Lobby</div>
+                <div class="skill">Matchmaker</div>
+                <div class="skill">Friends</div>
+                <div class="skill">Leaderboards</div>
+                <div class="skill">REST APIs</div>
+                <div class="skill">WebSocket</div>
+                <div class="skill">UDP Host Discovery</div>
+            </div>
+        </div>
+        <div class="skill-group">
+            <h3><i class="ri-goggles-line" aria-hidden="true"></i>XR &amp; VR</h3>
+            <div class="skill-items">
+                <div class="skill">OpenXR</div>
+                <div class="skill">Meta Quest</div>
+                <div class="skill">Oculus Interaction SDK</div>
+                <div class="skill">Hand Tracking</div>
+            </div>
+        </div>
+        <div class="skill-group">
+            <h3><i class="ri-cloud-line" aria-hidden="true"></i>Backend (Unity Gaming Services)</h3>
             <div class="skill-items">
                 <div class="skill">Player Authentication</div>
                 <div class="skill">Cloud Save</div>
+                <div class="skill">Cloud Code</div>
                 <div class="skill">Remote Config</div>
-                <div class="skill">Lobby</div>
-                <div class="skill">Matchmaker</div>
-                <div class="skill">Distributed Authority</div>
+                <div class="skill">Game Overrides</div>
+                <div class="skill">Cloud Content Delivery</div>
+                <div class="skill">Analytics</div>
+                <div class="skill">Triggers</div>
+                <div class="skill">In-App Purchases</div>
+                <div class="skill">Push Notifications</div>
+                <div class="skill">Diagnostics</div>
+                <div class="skill">User Reporting</div>
+            </div>
+        </div>
+        <div class="skill-group">
+            <h3><i class="ri-stack-line" aria-hidden="true"></i>Architecture &amp; Tools</h3>
+            <div class="skill-items">
+                <div class="skill">Dependency Injection (Zenject)</div>
+                <div class="skill">Event-Driven Design</div>
+                <div class="skill">State Machines</div>
+                <div class="skill">Object Pooling</div>
+                <div class="skill">Editor Tooling</div>
+                <div class="skill">Game AI</div>
+                <div class="skill">Git</div>
+                <div class="skill">JetBrains Rider</div>
+                <div class="skill">DOTween</div>
+                <div class="skill">Ink</div>
+                <div class="skill">Claude Code</div>
             </div>
         </div>
     </div>
+    <!-- /dashboard:skills -->
+</section>
+
+<section class="forge" id="forge">
+    <!-- dashboard:forge -->
+    <h2 class="section-title"><span>FORGE</span></h2>
+    <p class="section-subtitle">Framework Of Reusable Game Essentials: my production-grade Unity framework of interoperable systems, built once and reused on every project, from a game prototype to a VR training simulation.</p>
+
+    <div class="forge-overview">
+        <div class="forge-intro">
+            <p class="eyebrow forge-eyebrow">Built once. Proven in full games. Multiplayer ready.</p>
+            <h3>Every project pays the same infrastructure tax. FORGE pays it once.</h3>
+            <p>
+                Before a single gameplay feature ships, engineering time usually goes into rebuilding pooling, save systems, UI navigation, state handling, sessions and lobbies. FORGE turns that plumbing into a layered set of systems that plug into any project, so the work goes into the game instead.
+            </p>
+            <ul class="forge-points">
+                <li><i class="ri-book-open-line" aria-hidden="true"></i><span><strong>Fully documented:</strong> every system ships with its exact API, setup steps and a working example.</span></li>
+                <li><i class="ri-shield-check-line" aria-hidden="true"></i><span><strong>Self-validating:</strong> misconfiguration is caught before Play Mode, not after a crash, and most of it is fixed with one click.</span></li>
+                <li><i class="ri-global-line" aria-hidden="true"></i><span><strong>Multiplayer without a rewrite:</strong> one network layer wraps every system across Dedicated Server, Listen Server and Distributed Authority.</span></li>
+                <li><i class="ri-magic-line" aria-hidden="true"></i><span><strong>One-window multiplayer setup:</strong> tick the systems you want and FORGE adds the configs, managers, prefabs and bridges, asking before each step and never deleting anything.</span></li>
+                <li><i class="ri-cloud-line" aria-hidden="true"></i><span><strong>Live services built in:</strong> ten Unity Gaming Services systems, from Cloud Code and Remote Config to in-app purchases, with their Dashboard content kept as assets and pushed from the Inspector.</span></li>
+                <li><i class="ri-stack-line" aria-hidden="true"></i><span><strong>Modular by design:</strong> each layer installs through a module, each package is its own assembly, and FORGE ships as four products on a free Setup package.</span></li>
+            </ul>
+            <div class="forge-tech" aria-label="Built with">
+                <span>Unity 6</span>
+                <span>C#</span>
+                <span>Netcode for GameObjects</span>
+                <span>Unity Gaming Services</span>
+                <span>Cloud Code</span>
+                <span>Unity IAP</span>
+                <span>Zenject</span>
+                <span>DOTween</span>
+                <span>Addressables</span>
+                <span>Ink</span>
+                <span>Localization</span>
+                <span>Input System</span>
+            </div>
+            <div class="forge-cta">
+                <span class="btn forge-store" data-store="soon" tabindex="0"><i class="ri-store-2-line" aria-hidden="true"></i><span>Get FORGE on the Asset Store</span></span>
+            </div>
+        </div>
+
+        <div class="forge-stack" aria-label="FORGE architecture">
+            <div class="stack-project"><i class="ri-apps-2-line" aria-hidden="true"></i>Your Project <small>Game or VR Training Application</small></div>
+            <div class="stack-body">
+                <div class="stack-layers">
+                    <button type="button" class="stack-layer" data-tab="forge-ugs" style="--layer: var(--forge-live)">
+                        <span class="layer-name"><i class="ri-cloud-line" aria-hidden="true"></i>Live Services</span>
+                        <span class="layer-meta">10 systems</span>
+                    </button>
+                    <span class="layer-store" data-store="soon" tabindex="0" aria-label="The Live Services on the Unity Asset Store, coming soon"><i class="ri-store-2-line" aria-hidden="true"></i><span>Store</span></span>
+                    <button type="button" class="stack-layer" data-tab="forge-multiplayer" style="--layer: var(--forge-multiplayer)">
+                        <span class="layer-name"><i class="ri-global-line" aria-hidden="true"></i>Multiplayer</span>
+                        <span class="layer-meta">11 systems + 15 bridges</span>
+                    </button>
+                    <span class="layer-store" data-store="soon" tabindex="0" aria-label="The Multiplayer on the Unity Asset Store, coming soon"><i class="ri-store-2-line" aria-hidden="true"></i><span>Store</span></span>
+                    <button type="button" class="stack-layer" data-tab="forge-gameplay" style="--layer: var(--forge-gameplay)">
+                        <span class="layer-name"><i class="ri-gamepad-line" aria-hidden="true"></i>Gameplay</span>
+                        <span class="layer-meta">9 systems</span>
+                    </button>
+                    <span class="layer-store" data-store="soon" tabindex="0" aria-label="The Gameplay on the Unity Asset Store, coming soon"><i class="ri-store-2-line" aria-hidden="true"></i><span>Store</span></span>
+                    <button type="button" class="stack-layer" data-tab="forge-tools" style="--layer: var(--forge-core)">
+                        <span class="layer-name"><i class="ri-tools-line" aria-hidden="true"></i>Core</span>
+                        <span class="layer-meta">16 systems · Tools, UI, Validation</span>
+                    </button>
+                    <span class="layer-store" data-store="soon" tabindex="0" aria-label="The Core on the Unity Asset Store, coming soon"><i class="ri-store-2-line" aria-hidden="true"></i><span>Store</span></span>
+                    <button type="button" class="stack-layer" data-tab="forge-tools" style="--layer: var(--forge-setup)">
+                        <span class="layer-name"><i class="ri-download-2-line" aria-hidden="true"></i>Setup</span>
+                        <span class="layer-meta">Required Packages</span>
+                    </button>
+                    <span class="layer-store" data-store="soon" tabindex="0" aria-label="The Setup on the Unity Asset Store, coming soon"><i class="ri-store-2-line" aria-hidden="true"></i><span>Store</span></span>
+                </div>
+                <button type="button" class="stack-validation" data-tab="forge-validation">
+                    <i class="ri-shield-check-line" aria-hidden="true"></i><span>Validation</span>
+                </button>
+            </div>
+            <p class="stack-note">Gameplay, Multiplayer and Live Services each need only Core, and Core needs the free Setup. Each builds on the ones below it and never changes them.</p>
+        </div>
+    </div>
+
+    <ul class="forge-stats">
+        <li><strong data-count="14">14</strong><span>Tools Systems</span></li>
+        <li><strong data-count="10">10</strong><span>Gameplay Systems</span></li>
+        <li><strong data-count="11">11</strong><span>Network Systems</span></li>
+        <li><strong data-count="15">15</strong><span>Network Bridges</span></li>
+        <li><strong data-count="10">10</strong><span>Live Services Systems</span></li>
+        <li><strong data-count="3">3</strong><span>Network Topologies</span></li>
+    </ul>
+
+    <div class="forge-explorer">
+        <h3 class="forge-heading">Inside the framework</h3>
+        <p class="forge-lead">What each system does that a hand-rolled version doesn't.</p>
+
+        <div class="forge-tabs" role="tablist" aria-label="FORGE layers">
+            <button type="button" role="tab" id="tab-forge-tools" aria-controls="forge-tools" aria-selected="true"><i class="ri-tools-line" aria-hidden="true"></i>Tools <span>14</span></button>
+            <button type="button" role="tab" id="tab-forge-gameplay" aria-controls="forge-gameplay" aria-selected="false" tabindex="-1"><i class="ri-gamepad-line" aria-hidden="true"></i>Gameplay <span>10</span></button>
+            <button type="button" role="tab" id="tab-forge-multiplayer" aria-controls="forge-multiplayer" aria-selected="false" tabindex="-1"><i class="ri-global-line" aria-hidden="true"></i>Multiplayer <span>26</span></button>
+            <button type="button" role="tab" id="tab-forge-ugs" aria-controls="forge-ugs" aria-selected="false" tabindex="-1"><i class="ri-cloud-line" aria-hidden="true"></i>Live Services <span>10</span></button>
+            <button type="button" role="tab" id="tab-forge-validation" aria-controls="forge-validation" aria-selected="false" tabindex="-1"><i class="ri-shield-check-line" aria-hidden="true"></i>Validation</button>
+        </div>
+
+        <div class="forge-panel" role="tabpanel" id="forge-tools" aria-labelledby="tab-forge-tools">
+            <div class="forge-grid">
+                <div class="forge-card"><b>DI</b><h4>Dependency Injection</h4><p>One shared installer convention means wiring a new system is one line in one place, not bespoke bootstrap code.</p></div>
+                <div class="forge-card"><b>EV</b><h4>Events</h4><p>Decoupled event channels with a custom inspector that traces every caller, so nobody hunts for who raised what.</p></div>
+                <div class="forge-card"><b>AM</b><h4>Asset Management</h4><p>One Load call works the same from the Inspector, Resources or Addressables. Switching later is a data change.</p></div>
+                <div class="forge-card"><b>FA</b><h4>Factory</h4><p>An open generic: any Component type gets factory support for free, with no per-prefab factory classes.</p></div>
+                <div class="forge-card"><b>OP</b><h4>Object Pool</h4><p>Construction is decoupled through the Factory, so how objects are built can change without touching the pool.</p></div>
+                <div class="forge-card"><b>SP</b><h4>Spawn</h4><p>One Clear() tears down every registered spawner uniformly, with no per-pool cleanup bookkeeping.</p></div>
+                <div class="forge-card"><b>IN</b><h4>Input</h4><p>Input Actions map straight to event channels, so listeners never touch the Input API and rebinding is a data change.</p></div>
+                <div class="forge-card"><b>TM</b><h4>Timer</h4><p>Data-driven duration, unit and looping instead of magic-number waits scattered through coroutines.</p></div>
+                <div class="forge-card"><b>SV</b><h4>Save</h4><p>Human-readable JSON in the editor and compressed binary in builds, from the same call site.</p></div>
+                <div class="forge-card"><b>TW</b><h4>Tween</h4><p>Reusable ScriptableObject presets make animation values designer-tunable instead of hard-coded inline.</p></div>
+                <div class="forge-card"><b>SC</b><h4>Scene Management</h4><p>Scenes are referenced by a semantic SceneType, not build indices that break when Build Settings is reordered.</p></div>
+                <div class="forge-card"><b>ST</b><h4>Settings</h4><p>Appliers turn audio, display, graphics, controls, accessibility and language options into engine calls automatically.</p></div>
+                <div class="forge-card"><b>AU</b><h4>Audio</h4><p>One AudioManager facade with a mixer that routes music, SFX and voice to separate channels.</p></div>
+                <div class="forge-card"><b>SM</b><h4>State Machine</h4><p>Native hierarchical, nested states where hand-rolled FSMs fall back to bool flags and switch statements.</p></div>
+            </div>
+        </div>
+
+        <div class="forge-panel" role="tabpanel" id="forge-gameplay" aria-labelledby="tab-forge-gameplay">
+            <div class="forge-grid">
+                <div class="forge-card"><b>UI</b><h4>UI</h4><p>Navigation rules live in a data-driven hierarchy asset, not scattered per-screen conditionals.</p></div>
+                <div class="forge-card"><b>ST</b><h4>Stats</h4><p>Health, Mana and Stamina are all just resource stat configs instead of duplicated bespoke components.</p></div>
+                <div class="forge-card"><b>BF</b><h4>Buff</h4><p>Buffs layer on top of Stats through one static call, so Stats carries zero modifier logic.</p></div>
+                <div class="forge-card"><b>IX</b><h4>Interaction</h4><p>One IInteractable contract shares a single detection and input pipeline, with one-shot and cooldown rules.</p></div>
+                <div class="forge-card"><b>IV</b><h4>Inventory</h4><p>Items are saved by a stable ID resolved through a database, so save files survive content reordering.</p></div>
+                <div class="forge-card"><b>EQ</b><h4>Equipment</h4><p>The effect of equipping is pure listener code, so a new item never requires touching the system.</p></div>
+                <div class="forge-card"><b>CR</b><h4>Currency</h4><p>An explicit uncapped wallet counter, distinct from a capped stat or an inventory stack.</p></div>
+                <div class="forge-card"><b>SH</b><h4>Shop</h4><p>Built on Inventory and Currency at once, without either system knowing the Shop exists.</p></div>
+                <div class="forge-card"><b>QT</b><h4>Quest</h4><p>Objectives with prerequisites, where wiring a new event into a quest is one call from that event's listener.</p></div>
+                <div class="forge-card"><b>DL</b><h4>Dialogue</h4><p>Runs real Ink stories, the branching format used in shipped narrative games, with or without choices.</p></div>
+            </div>
+        </div>
+
+        <div class="forge-panel" role="tabpanel" id="forge-multiplayer" aria-labelledby="tab-forge-multiplayer">
+            <h4 class="forge-subheading">Network Systems <span>11</span></h4>
+            <div class="forge-grid">
+                <div class="forge-card"><b>SE</b><h4>Session</h4><p>One SessionManager starts a session on Dedicated Server, Listen Server or Distributed Authority. Code never branches on topology.</p></div>
+                <div class="forge-card"><b>AU</b><h4>Authentication</h4><p>Six sign-in methods behind one manager, anonymous by default, with one player ID for every service.</p></div>
+                <div class="forge-card"><b>PM</b><h4>Player Management</h4><p>A replicated roster with a player cap, build-version check, spawning, kick and ready flags.</p></div>
+                <div class="forge-card"><b>SS</b><h4>State Sync</h4><p>Late joiners, reconnects and mid-game spawns receive the authority's current state from one base class.</p></div>
+                <div class="forge-card"><b>LB</b><h4>Lobby</h4><p>The lobby is also the network session: create, browse, join by code or quick join, lock and kick in one flow.</p></div>
+                <div class="forge-card"><b>MM</b><h4>Matchmaking</h4><p>Queue search or quick match with cancel and timeout, plus group tickets so a party lands in one match.</p></div>
+                <div class="forge-card"><b>FR</b><h4>Friends</h4><p>Friend list, presence, lobby invites and ask-to-join, the same for anonymous and username accounts.</p></div>
+                <div class="forge-card"><b>PT</b><h4>Party</h4><p>A leader-led private group that follows its leader into lobbies and searches for a match as one.</p></div>
+                <div class="forge-card"><b>CH</b><h4>Chat</h4><p>Session, whisper and party chat with length and rate limits and local mutes, through one message event.</p></div>
+                <div class="forge-card"><b>LD</b><h4>Leaderboard</h4><p>Ranked tiers with instant promotion and demotion, and a monthly reset that acts as the season.</p></div>
+                <div class="forge-card"><b>CS</b><h4>Cloud Save</h4><p>Account data that follows the player to any device, refusing a save over another device's newer change.</p></div>
+            </div>
+            <div class="forge-bridges">
+                <div>
+                    <h4 class="forge-subheading">Tools Bridges <span>7</span></h4>
+                    <div class="forge-chips"><span>Asset Management</span><span>Dependency Injection</span><span>Events</span><span>Input</span><span>Object Pool</span><span>Spawn</span><span>Scene Management</span></div>
+                </div>
+                <div>
+                    <h4 class="forge-subheading">Gameplay Bridges <span>8</span></h4>
+                    <div class="forge-chips"><span>Stats</span><span>Buff</span><span>Interaction</span><span>Inventory</span><span>Equipment</span><span>Currency</span><span>Shop</span><span>Quest</span></div>
+                </div>
+            </div>
+            <p class="forge-note"><i class="ri-information-line" aria-hidden="true"></i>Every networked component follows one authority convention, and bridges wrap the existing systems instead of rewriting them. A single-player build never touches this layer.</p>
+        </div>
+
+        <div class="forge-panel" role="tabpanel" id="forge-ugs" aria-labelledby="tab-forge-ugs">
+            <div class="forge-grid">
+                <div class="forge-card"><b>CC</b><h4>Cloud Code</h4><p>Each server function is an asset you call from the game, which makes leaderboard scores and protected Cloud Save data trustworthy.</p></div>
+                <div class="forge-card"><b>RC</b><h4>Remote Config</h4><p>Every value is a typed key asset, pushed to the Dashboard from the Inspector and compared with it by Validation.</p></div>
+                <div class="forge-card"><b>CD</b><h4>Content Delivery</h4><p>Addressables content delivered after release, from Unity CCD or your own server, with download sizes and catalog updates.</p></div>
+                <div class="forge-card"><b>AN</b><h4>Analytics</h4><p>Custom events as assets, recorded straight from event channels with no code, and only after the player consents.</p></div>
+                <div class="forge-card"><b>GO</b><h4>Game Overrides</h4><p>Remote Config values for chosen players or a period, with rollout and A/B variants, kept as assets and pushed to the Dashboard.</p></div>
+                <div class="forge-card"><b>TR</b><h4>Triggers</h4><p>Server code that runs on a sign-up, a score, a schedule or a custom event, set up as assets with no game code.</p></div>
+                <div class="forge-card"><b>IA</b><h4>In-App Purchases</h4><p>Products priced per currency for every store Unity supports or your own web store, checked on a server before they are granted.</p></div>
+                <div class="forge-card"><b>PN</b><h4>Push Notifications</h4><p>Remote campaigns with audiences and A/B variants as assets, plus local notifications scheduled on the device.</p></div>
+                <div class="forge-card"><b>DG</b><h4>Diagnostics</h4><p>Every crash report carries the game’s context and breadcrumbs from your event channels, following analytics consent.</p></div>
+                <div class="forge-card"><b>UR</b><h4>User Reporting</h4><p>Players send a bug report with a screenshot, a category and the game’s context, straight to the Dashboard.</p></div>
+            </div>
+            <p class="forge-note"><i class="ri-information-line" aria-hidden="true"></i>Works with or without the multiplayer layer, single-player games included. What lives in the Dashboard is kept as assets in the project and compared with the live Dashboard by Validation.</p>
+        </div>
+
+        <div class="forge-panel" role="tabpanel" id="forge-validation" aria-labelledby="tab-forge-validation">
+            <div class="forge-grid forge-grid-wide">
+                <div class="forge-card"><b>01</b><h4>One aggregated report</h4><p>FORGE &gt; Validation scans every FORGE asset, scene component and prefab across the project.</p></div>
+                <div class="forge-card"><b>02</b><h4>Blocks Play Mode on error</h4><p>A missing reference or misconfigured asset stops testing before it becomes a bug.</p></div>
+                <div class="forge-card"><b>03</b><h4>Opt in with one interface</h4><p>Any new FORGE type implements IForgeValidatable, with no separate tooling to maintain.</p></div>
+                <div class="forge-card"><b>04</b><h4>Network-aware</h4><p>A NetworkBehaviour without a NetworkObject, or input without an ownership gate, is an Editor error.</p></div>
+                <div class="forge-card"><b>05</b><h4>Prefabs scanned too</h4><p>Player Prefabs are never placed in a scene, so the validator reads prefab assets directly.</p></div>
+                <div class="forge-card"><b>06</b><h4>Checks the live Dashboard</h4><p>Remote Config keys, overrides, triggers, push campaigns and store products are compared with what the Dashboard holds right now.</p></div>
+                <div class="forge-card"><b>07</b><h4>One-click Fix buttons</h4><p>A result with an unambiguous repair gets a Fix button: a missing NetworkObject, bridge, ownership gate or default asset. Scenes stay undoable and prefabs are backed up first.</p></div>
+                <div class="forge-card"><b>08</b><h4>Opt-in Multiplayer and UGS checks</h4><p>The network and live-service checks sit behind two options, off by default. On without their module listed, Validation says so and a Fix adds it.</p></div>
+                <div class="forge-card"><b>09</b><h4>Catches scripts that skip a bridge</h4><p>Reads your scripts and warns on a direct call that changes a networked component on one machine only, naming the RPC to use instead.</p></div>
+                <div class="forge-card"><b>10</b><h4>Project-wide checks</h4><p>Flags a project with no NetworkManager or player manager, a transport that is missing, or a player prefab that isn't a network prefab.</p></div>
+                <div class="forge-card"><b>11</b><h4>Pluggable rules and fixes</h4><p>A new check or fix is one small Editor class found automatically, with no registration and no change to the core validator.</p></div>
+                <div class="forge-card"><b>12</b><h4>Searchable, groupable report</h4><p>Group by object, type, source or severity, filter and search, and copy any result as text. Open Scene jumps to an object whose scene is closed.</p></div>
+            </div>
+            <blockquote class="forge-quote">A missing NetworkObject is an error in the Editor, not a desync in a playtest.</blockquote>
+        </div>
+    </div>
+
+    <div class="forge-code">
+        <div class="forge-code-intro">
+            <h3 class="forge-heading">Multiplayer without writing multiplayer</h3>
+            <p class="forge-lead">Same systems, same assets: swap the call, and the layer adds the RPCs, the relay and the late-join sync.</p>
+            <ul class="forge-zero">
+                <li><strong>0</strong><span>RPCs to write</span></li>
+                <li><strong>0</strong><span>NetworkVariables to write</span></li>
+                <li><span>NetworkBehaviour</span><small>Only for NGO lifecycle</small></li>
+            </ul>
+        </div>
+        <div class="code-window">
+            <div class="code-window-bar"><span></span><span></span><span></span><em>Single player → Multiplayer</em></div>
+            <div class="code-rows">
+                <div class="code-row"><span class="code-label">Currency</span><code>gold.Add(50);</code><i class="ri-arrow-right-line" aria-hidden="true"></i><code>networkCurrency.AddRpc(gold.name, 50);</code></div>
+                <div class="code-row"><span class="code-label">Inventory</span><code>inventory.Items.TryAddItem(potion, 3, out _);</code><i class="ri-arrow-right-line" aria-hidden="true"></i><code>networkInventory.AddItemRpc(potion.SaveId, 3);</code></div>
+                <div class="code-row"><span class="code-label">Quest</span><code>quests.Log.StartQuest(quest);</code><i class="ri-arrow-right-line" aria-hidden="true"></i><code>networkQuest.StartQuestRpc(quest.SaveId);</code></div>
+                <div class="code-row"><span class="code-label">Shop</span><code>shop.Buy(sword, 1, inventory, wallet);</code><i class="ri-arrow-right-line" aria-hidden="true"></i><code>networkShop.BuyRpc(sword.SaveId, 1, player);</code></div>
+                <div class="code-row"><span class="code-label">Buff</span><code>BuffManager.ApplyBuff(buff, stat);</code><i class="ri-arrow-right-line" aria-hidden="true"></i><code>networkBuff.ApplyBuffRpc(buff.name, stat.name);</code></div>
+                <div class="code-row"><span class="code-label">Equipment</span><code>equiper.Equip(sword);</code><i class="ri-arrow-right-line" aria-hidden="true"></i><code>networkEquipable.EquipRpc(wearer);</code></div>
+            </div>
+        </div>
+    </div>
+    <!-- /dashboard:forge -->
+
+    <!-- Live copies of the FORGE Validation and Multiplayer Setup windows, drawn by JavaScript/forge-showcase.js and moved after the numbers row. Outside the dashboard region on purpose: it is product UI, not editable content. -->
+    <div class="forge-demos" id="forge-demos" hidden></div>
 </section>
 
 <section id="projects">
-    <h2 class="section-title">Latest <span>Projects</span></h2>
-    <div class="projects-grid">
-        <div class="project">
-            <img src="Media/Games/VRC/VRC.PNG" alt="VRC - Virtual Interactive Cleanroom">
-            <h3>VRC - Virtual Interactive Cleanroom</h3>
+    <!-- dashboard:projects-heading -->
+    <h2 class="section-title">Featured <span>Projects</span></h2>
+    <!-- /dashboard:projects-heading -->
+    <div class="project-category" data-category="professional">
+        <h3 class="category-title"><i class="ri-briefcase-4-line" aria-hidden="true"></i>Professional <span class="category-count"></span></h3>
+        <div class="projects-grid">
+        <article class="project">
+            <div class="project-thumb">
+                <img src="Media/Games/VR Shooting Range/VR Shooting Range.jpg" alt="VR Shooting Range" loading="lazy" decoding="async">
+            </div>
+            <h4>VR Shooting Range</h4>
+            <p>VR, PC, Firearms Training, Simulation, Scenario-Based</p>
+            <button type="button" class="see-more"
+                    data-title="VR SR"
+                    data-video="Media/Games/VR Shooting Range/VRSR_Video.mp4"
+                    data-images="Media/Games/VR Shooting Range/VRSR_1.jpg,Media/Games/VR Shooting Range/VRSR_2.jpg,Media/Games/VR Shooting Range/VRSR_3.jpg,Media/Games/VR Shooting Range/VRSR_4.jpg,Media/Games/VR Shooting Range/VRSR_5.jpg,Media/Games/VR Shooting Range/VRSR_6.jpg"
+                    data-summary="VR Shooting Range (VR SR) is a scenario-based firearms training simulator built in Unity for VR and PC, connecting to an external training management system over a WebSocket gateway to load scenarios, track sessions and report results back in real time. Trainees engage static, moving and in-vehicle targets across multiple ranges, with a body-zone hit detection and scoring system that evaluates shot placement, reaction time and rule-of-engagement infractions for every run."
+                    data-features="Scenario-based training sessions loaded dynamically from an external training management system over a WebSocket gateway,Body-zone hit detection and scoring system evaluating shot placement reaction time and tactical infractions,Static moving and in-vehicle target types with configurable spawn and movement patterns,Enemy AI with cover-seeking behaviour health and combat states driving reactive engagements,Scenario timers countdowns and end conditions that report session results back to the training gateway,Built on Unity's OpenXR pipeline for VR headsets alongside a PC-compatible control scheme">
+                See More
+            </button>
+        </article>
+        <article class="project">
+            <div class="project-thumb">
+                <img src="Media/Games/VRC/VRC.jpg" alt="Virtual Reality Cleanroom" loading="lazy" decoding="async">
+            </div>
+            <h4>Virtual Reality Cleanroom</h4>
             <p>VR, Training, Healthcare, Simulation, Educational</p>
-            <button class="see-more"
+            <button type="button" class="see-more"
                     data-title="VRC"
                     data-video="Media/Games/VRC/VRC_Video.mp4"
                     data-images="Media/Games/VRC/VRC_1.jpg,Media/Games/VRC/VRC_2.jpg,Media/Games/VRC/VRC_3.jpg,Media/Games/VRC/VRC_4.jpg,Media/Games/VRC/VRC_5.jpg,Media/Games/VRC/VRC_6.jpg"
-                    data-summary="The Virtual Interactive Cleanroom (VRC) is a groundbreaking immersive VR training solution designed to help pharmacy professionals boost their sterile compounding skills through on-demand virtual training. This first-of-its-kind platform in Canada addresses the critical challenge of ensuring compliance and skill mastery in sterile compounding for hospital and compounding pharmacies. The system allows pharmacists and technicians to practice essential protocols including garbing, hand hygiene, and laminar flow hood cleaning in a realistic virtual environment with real-time feedback to ensure precision adherence to sterile protocols."
+                    data-summary="The Virtual Reality Cleanroom (VRC) is a groundbreaking immersive VR training solution designed to help pharmacy professionals boost their sterile compounding skills through on-demand virtual training. This first-of-its-kind platform in Canada addresses the critical challenge of ensuring compliance and skill mastery in sterile compounding for hospital and compounding pharmacies. The system allows pharmacists and technicians to practice essential protocols, including garbing, hand hygiene, and laminar flow hood cleaning, in a realistic virtual environment with real-time feedback to ensure precise adherence to sterile protocols."
                     data-features="Realistic virtual cleanroom environment replicating pharmaceutical standards,Hand hygiene training with step-by-step protocols,Surface cleaning using various cleaning tools,Dynamic cleaning system working on any surface with any tool,Modular objectives system orchestrating interactions and steps,Immersive hand tracking and interaction mechanics">
                 See More
             </button>
-        </div>
-        <div class="project">
-            <img src="Media/Games/Fruithalla/Fruithalla.png" alt="Fruithalla">
-            <h3>Fruithalla</h3>
+        </article>
+        <article class="project">
+            <div class="project-thumb">
+                <img src="Media/Games/Airport Simulation/Airport Simulation.jpg" alt="Airport Simulation" loading="lazy" decoding="async">
+            </div>
+            <h4>Airport Simulation</h4>
+            <p>VR, PC, Digital Twin, Simulation, Infrastructure Monitoring</p>
+            <button type="button" class="see-more"
+                    data-title="Airport Simulation"
+                    data-video="Media/Games/Airport Simulation/AS_Video.mp4"
+                    data-images="Media/Games/Airport Simulation/AS_1.jpg,Media/Games/Airport Simulation/AS_2.jpg,Media/Games/Airport Simulation/AS_3.jpg,Media/Games/Airport Simulation/AS_4.jpg,Media/Games/Airport Simulation/AS_5.jpg,Media/Games/Airport Simulation/AS_6.jpg"
+                    data-summary="An interactive digital twin of a major international airport's critical infrastructure, built in Unity for both Meta Quest VR and PC. Users explore a detailed 3D model of the airport exterior and step inside its technical facilities, including the data center, network operations center, power control, medium-voltage, battery, pump and security rooms, to inspect equipment in its real context. Live operational data such as power consumption, energy usage, alarms, door states and environmental readings is pulled from the facility's infrastructure management platform and shown on in-world dashboards, turning raw monitoring data into a clear, spatial experience."
+                    data-features="Single codebase running on Meta Quest VR and Windows PC with automatic platform setup,Live REST integration with a data center infrastructure management platform,Service-layer architecture with swappable live and simulated data sources,Explorable airport exterior and 10+ technical rooms with door-based teleportation,Interactive main menu map with pulsing outlines and an orbit camera,Real-time rack dashboards for CPU memory network temperature and uptime">
+                See More
+            </button>
+        </article>
+        <article class="project">
+            <div class="project-thumb">
+                <img src="Media/Games/360 VMT/360 VMT.jpg" alt="360 Video Management Tool" loading="lazy" decoding="async">
+            </div>
+            <h4>360 Video Management Tool</h4>
+            <p>VR, PC, Multiplayer, 360° Video, Training</p>
+            <button type="button" class="see-more"
+                    data-title="360 VMT"
+                    data-video="Media/Games/360 VMT/VMT_Video.mp4"
+                    data-images="Media/Games/360 VMT/VMT_1.jpg,Media/Games/360 VMT/VMT_2.jpg,Media/Games/360 VMT/VMT_3.jpg,Media/Games/360 VMT/VMT_4.jpg,Media/Games/360 VMT/VMT_5.jpg,Media/Games/360 VMT/VMT_6.jpg"
+                    data-summary="The 360 Video Management Tool (360 VMT) is a Unity 6 classroom training system where one instructor PC controls a room full of Meta Quest headsets. The instructor manages a media library from a desktop dashboard, pushes 360° videos and images to every headset over the local network, and drives playback for the whole class in sync. Both the instructor and student apps are built from a single project and scene, with the role and platform decided at runtime."
+                    data-features="Instructor PC host with Meta Quest student clients built from one Unity project,Automatic host discovery over UDP broadcast before connecting with Netcode for GameObjects,Media library synced to each headset through a managed nginx server with manifest diffing,Synchronized 360° video playback and a shared instructor pointer across all headsets,Per-headset session state machine tracking connection sync ready and playing states,UI Toolkit dashboard for library management and live device monitoring">
+                See More
+            </button>
+        </article>
+        <article class="project">
+            <div class="project-thumb">
+                <img src="Media/Games/VR EMT/VR EMT.jpg" alt="VR Emergency Response Training" loading="lazy" decoding="async">
+            </div>
+            <h4>VR Emergency Response Training</h4>
+            <p>VR, Meta Quest, Training, Simulation, Emergency Response</p>
+            <button type="button" class="see-more"
+                    data-title="VR ERT"
+                    data-images="Media/Games/VR EMT/VREMT_1.jpg,Media/Games/VR EMT/VREMT_2.jpg,Media/Games/VR EMT/VREMT_3.jpg,Media/Games/VR EMT/VREMT_4.jpg,Media/Games/VR EMT/VREMT_5.jpg,Media/Games/VR EMT/VREMT_6.jpg"
+                    data-summary="VR Emergency Response Training (VR EMT) is an immersive Meta Quest training experience that places enterprise staff inside a realistic virtual office to safely rehearse how to respond to real emergencies. Trainees physically walk the space, grab objects with their hands, and work through a guided, modular sequence of steps for each scenario, with a persistent heads-up display, a rotating compass to the next objective, and full voice-over narration along the way. The experience ships as five self-contained modules, an orientation plus Fire, Earthquake, Pandemic/Workforce Disruption and Security Incident/Business Continuity scenarios, each ending in a scored knowledge-check quiz so training outcomes can be measured rather than just attendance."
+                    data-features="Five self-contained training modules covering orientation fire earthquake pandemic and security scenarios,Hand-tracking and VR controller interactions for grabbing objects pulling pins and taking cover,Persistent in-headset HUD showing the current step counter and a preview of the next step,Rotating on-screen compass that always points toward the current objective,Full voice-over narration guiding trainees through every step,Scored knowledge-check quiz at the end of each module for measurable training outcomes">
+                See More
+            </button>
+        </article>
+        <article class="project">
+            <div class="project-thumb">
+                <img src="Media/Games/VR Navigation Training/VR Navigation Training.jpg" alt="VR Navigation Training" loading="lazy" decoding="async">
+            </div>
+            <h4>VR Navigation Training</h4>
+            <p>VR, Meta Quest, Training, Simulation, Land Navigation</p>
+            <button type="button" class="see-more"
+                    data-title="VR NT"
+                    data-video="Media/Games/VR Navigation Training/VRNT_Video.mp4"
+                    data-images="Media/Games/VR Navigation Training/VRNT_1.jpg,Media/Games/VR Navigation Training/VRNT_2.jpg,Media/Games/VR Navigation Training/VRNT_3.jpg,Media/Games/VR Navigation Training/VRNT_4.jpg,Media/Games/VR Navigation Training/VRNT_5.jpg,Media/Games/VR Navigation Training/VRNT_6.jpg"
+                    data-summary="VR Navigation Training (VR NT) is a Meta Quest land navigation trainer that drops trainees at a randomized start point on a terrain and challenges them to reach a randomized endpoint on foot using only a handheld compass and map, the same dead-reckoning skills used in real-world land navigation. A configurable date and time of day drives a dynamic day-night skybox, letting instructors rehearse navigation under anything from daylight to low-light conditions. A mission timer and end-zone detection track performance, and a one-button reset lets the trainee re-roll the terrain and run the scenario again."
+                    data-features="Randomized start and end points picked fresh on the terrain each session,Handheld compass and map UI for real-time dead-reckoning navigation,Configurable date and time of day driving a dynamic day-night skybox,End-zone trigger detection paired with a mission timer tracking time to target,One-button reset that returns the trainee to the start to run it again,Built for Meta Quest with hand tracking and locomotion via the Oculus Interaction SDK">
+                See More
+            </button>
+        </article>
+        <article class="project">
+            <div class="project-thumb">
+                <img src="Media/Games/Fruithalla/Fruithalla.png" alt="Fruithalla" loading="lazy" decoding="async">
+            </div>
+            <h4>Fruithalla</h4>
             <p>3D, Third-person shooter, Funny </p>
-            <button class="see-more"
+            <button type="button" class="see-more"
                     data-title="Fruithalla"
                     data-video="Media/Games/Fruithalla/Fruithalla_Video.mp4"
                     data-images="Media/Games/Fruithalla/Fruithalla_1.png,Media/Games/Fruithalla/Fruithalla_2.png,Media/Games/Fruithalla/Fruithalla_3.png,Media/Games/Fruithalla/Fruithalla_4.png,Media/Games/Fruithalla/Fruithalla_5.png,Media/Games/Fruithalla/Fruithalla_6.png"
@@ -215,25 +615,49 @@
                     data-features="Modular Game Systems Architecture,Wave-Based Enemy Spawning,Remote Config Integration,Cloud Save & Authentication,Custom Loading System with Visual Feedback,State Machine-Driven Player Logic">
                 See More
             </button>
+        </article>
         </div>
-        <div class="project">
-            <img src="Media/Games/Vengeance of the Fallen/Vengeance of the Fallen.PNG" alt="Vengeance of the Fallen">
-            <h3>Vengeance of the Fallen</h3>
-            <p>2D, Top Down, RPG, Fantasy, Narrative Adventure</p>
-            <button class="see-more"
-                    data-title="Vengeance of the Fallen"
-                    data-video="Media/Games/Vengeance of the Fallen/VOTF_Video.mp4"
-                    data-images="Media/Games/Vengeance of the Fallen/VOTF_1.PNG,Media/Games/Vengeance of the Fallen/VOTF_2.PNG,Media/Games/Vengeance of the Fallen/VOTF_3.PNG,Media/Games/Vengeance of the Fallen/VOTF_4.PNG,Media/Games/Vengeance of the Fallen/VOTF_5.PNG,Media/Games/Vengeance of the Fallen/VOTF_6.PNG"
-                    data-summary="A story driven action RPG set in a dark fantasy open world where players follow Aiden on an epic journey across multiple realms to stop Emperor Maldrak. The game combines fast paced combat deep exploration and narrative progression through cutscenes and dialog systems all supported by a full original story and world lore."
-                    data-features="Open world environments designed for free exploration and discovery,Full original narrative with structured chapters cutscenes and in game dialog,Scalable abilities system integrated with player state machine,Inventory and shop systems for item management and progression,Localization system supporting multiple languages,Hand crafted fantasy world with multiple regions realms and enemy types">
+        <button type="button" class="btn btn-outline projects-toggle" hidden aria-expanded="false"></button>
+    </div>
+    <div class="project-category" data-category="personal">
+        <h3 class="category-title"><i class="ri-user-heart-line" aria-hidden="true"></i>Personal <span class="category-count"></span></h3>
+        <div class="projects-grid">
+        <article class="project">
+            <div class="project-thumb">
+                <img src="Media/Games/Eftah Topic/Eftah Topic.png" alt="Eftah Topic" loading="lazy" decoding="async">
+            </div>
+            <h4>Eftah Topic</h4>
+            <p>Mobile, Multiplayer, Card Game, Conversation, Unity, Built with FORGE</p>
+            <button type="button" class="see-more"
+                    data-title="Eftah Topic"
+                    data-video="Media/Games/Eftah Topic/ET_Video.mp4"
+                    data-images="Media/Games/Eftah Topic/ET_1.png,Media/Games/Eftah Topic/ET_2.png,Media/Games/Eftah Topic/ET_3.png,Media/Games/Eftah Topic/ET_4.png,Media/Games/Eftah Topic/ET_5.png,Media/Games/Eftah Topic/ET_6.png"
+                    data-summary="Eftah Topic is a multiplayer mobile conversation card game built in Unity, where friends take turns answering the question on each card, with no winners and no losers, only better conversations. Players create or join public and private rooms over Unity Relay, pick one of four question decks, and answer out loud or by typing, then vote together to move to the next card or end the session. The whole game, from lobbies, friends and sign-in to the game flow, voting and full Arabic and English support, was built in about 5½ hours of active development. That speed is FORGE at work: its ready-made multiplayer systems for sessions, lobbies, authentication, player management, chat and friends meant the networking foundation was done in under two hours, so almost all the time went into the game itself instead of rebuilding multiplayer plumbing."
+                    data-features="Built end to end in about 5½ hours of active development thanks to the FORGE framework's ready-made multiplayer systems,Public and private rooms over Unity Relay with browse quick join and join by code for 2 to 20 players,Four question decks Open Topic 1 Open Topic 2 What If and Tell Us with 120 cards,Answer out loud or by typing with the host choosing the mode and the game deciding the turn order,Unanimous vote for the next card and majority vote to end the session with no winners or losers,Friends list with presence invites and join requests plus anonymous and username sign-in,Full Arabic Egyptian dialect and English support with runtime Arabic text shaping and right-to-left input,Responsive layouts that fit any Android screen size including notches and tall displays">
                 See More
             </button>
-        </div>
-        <div class="project">
-            <img src="Media/Games/Alien Annihilation - Humans vs AI/Alien Annihilation - Humans vs AI.png" alt="Alien Annihilation - Humans vs AI">
-            <h3>Alien Annihilation - Humans vs AI</h3>
+        </article>
+        <article class="project">
+            <div class="project-thumb">
+                <img src="Media/Games/Neon Ronin Shanghai Protocol/NRSP.png" alt="Neon Ronin Shanghai Protocol" loading="lazy" decoding="async">
+            </div>
+            <h4>Neon Ronin Shanghai Protocol</h4>
+            <p>3D, Third-person action, Melee combat, Unity HDRP, Early Development Stages</p>
+            <button type="button" class="see-more"
+                    data-title="Neon Ronin Shanghai Protocol"
+                    data-images="Media/Games/Neon Ronin Shanghai Protocol/NRSP_1.png,Media/Games/Neon Ronin Shanghai Protocol/NRSP_2.png,Media/Games/Neon Ronin Shanghai Protocol/NRSP_3.png,Media/Games/Neon Ronin Shanghai Protocol/NRSP_4.png,Media/Games/Neon Ronin Shanghai Protocol/NRSP_5.png,Media/Games/Neon Ronin Shanghai Protocol/NRSP_6.png"
+                    data-summary="Neon Ronin Shanghai Protocol is a personal third-person action project built in Unity's HDRP, following a katana-wielding ronin through a wind-swept village steeped in fog and lantern light. Currently in early development, it centers on a fluid three-hit melee combo backed by a custom third-person controller."
+                    data-features="Three-hit katana combo plus a special finishing strike,Custom third-person controller for movement jumping and combat,Dynamic wind system with drifting debris and ambient audio,Atmospheric HDRP environment with volumetric fog and lantern-lit shrines">
+                See More
+            </button>
+        </article>
+        <article class="project">
+            <div class="project-thumb">
+                <img src="Media/Games/Alien Annihilation - Humans vs AI/Alien Annihilation - Humans vs AI.png" alt="Alien Annihilation - Humans vs AI" loading="lazy" decoding="async">
+            </div>
+            <h4>Alien Annihilation - Humans vs AI</h4>
             <p>3D, Third-person shooter, Sci-Fi, ML-Agents, Graduation Project</p>
-            <button class="see-more"
+            <button type="button" class="see-more"
                     data-title="Alien Annihilation - Humans vs AI"
                     data-video="Media/Games/Alien Annihilation - Humans vs AI/AAHA_Video.mp4"
                     data-images="Media/Games/Alien Annihilation - Humans vs AI/AAHA_1.png,Media/Games/Alien Annihilation - Humans vs AI/AAHA_2.png,Media/Games/Alien Annihilation - Humans vs AI/AAHA_3.png,Media/Games/Alien Annihilation - Humans vs AI/AAHA_4.png,Media/Games/Alien Annihilation - Humans vs AI/AAHA_5.png,Media/Games/Alien Annihilation - Humans vs AI/AAHA_6.png"
@@ -241,70 +665,158 @@
                     data-features="Real-time competition between a human player and an AI agent,AI agent trained using Unity ML-Agents with reinforcement learning,Adaptive AI behavior that responds to player strategies,Score tracking system comparing player and AI performance,Smooth third-person shooting mechanics with animations,Customizable keyboard controls for better accessibility">
                 See More
             </button>
+        </article>
+        <article class="project">
+            <div class="project-thumb">
+                <img src="Media/Games/Vengeance of the Fallen/Vengeance of the Fallen.PNG" alt="Vengeance of the Fallen" loading="lazy" decoding="async">
+            </div>
+            <h4>Vengeance of the Fallen</h4>
+            <p>2D, Top Down, RPG, Fantasy, Narrative Adventure</p>
+            <button type="button" class="see-more"
+                    data-title="Vengeance of the Fallen"
+                    data-video="Media/Games/Vengeance of the Fallen/VOTF_Video.mp4"
+                    data-images="Media/Games/Vengeance of the Fallen/VOTF_1.PNG,Media/Games/Vengeance of the Fallen/VOTF_2.PNG,Media/Games/Vengeance of the Fallen/VOTF_3.PNG,Media/Games/Vengeance of the Fallen/VOTF_4.PNG,Media/Games/Vengeance of the Fallen/VOTF_5.PNG,Media/Games/Vengeance of the Fallen/VOTF_6.PNG"
+                    data-summary="A story driven action RPG set in a dark fantasy open world where players follow Aiden on an epic journey across multiple realms to stop Emperor Maldrak. The game combines fast paced combat deep exploration and narrative progression through cutscenes and dialog systems all supported by a full original story and world lore."
+                    data-features="Open world environments designed for free exploration and discovery,Full original narrative with structured chapters cutscenes and in game dialog,Scalable abilities system integrated with player state machine,Inventory and shop systems for item management and progression,Localization system supporting multiple languages,Hand crafted fantasy world with multiple regions realms and enemy types">
+                See More
+            </button>
+        </article>
+        <article class="project">
+            <div class="project-thumb">
+                <img src="Media/Games/Guardians of the Elements/GOTE.png" alt="Guardians of the Elements" loading="lazy" decoding="async">
+            </div>
+            <h4>Guardians of the Elements</h4>
+            <p>2D, Platformer, Action, Metroidvania, In Development</p>
+            <button type="button" class="see-more"
+                    data-title="Guardians of the Elements"
+                    data-video="Media/Games/Guardians of the Elements/GOTE_video.gif"
+                    data-images="Media/Games/Guardians of the Elements/GOTE_1.png,Media/Games/Guardians of the Elements/GOTE_2.png,Media/Games/Guardians of the Elements/GOTE_3.png,Media/Games/Guardians of the Elements/GOTE_4.png,Media/Games/Guardians of the Elements/GOTE_5.png,Media/Games/Guardians of the Elements/GOTE_6.png"
+                    data-summary="Guardians of the Elements is a personal 2D action-platformer currently in early development, where elemental guardians battle through side-scrolling levels filled with enemy monsters. The project started as a technical prototype focused on tight platforming feel, deterministic melee combat, and reusable enemy AI, and currently includes a single test level built from a desert and cave tileset, one playable elemental hero, and several patrolling melee and ranged enemies. The core movement and combat systems are being built to support a full roster of elemental characters and campaign levels down the line."
+                    data-features="Physics-based platformer movement with coyote time and wall sliding/jumping,Three-hit melee combo plus a dedicated air attack,Patrol and chase enemy AI with ledge and wall awareness,Ranged enemies with cooldown-based projectile attacks,Parallax scrolling backgrounds built from a desert and cave tileset,Elemental playable character art pipeline starting with a wind-themed hero">
+                See More
+            </button>
+        </article>
         </div>
+        <button type="button" class="btn btn-outline projects-toggle" hidden aria-expanded="false"></button>
     </div>
-    <div class="project-modal" id="projectModal">
+    <div class="project-modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
         <div class="modal-content">
+            <header class="modal-header">
+                <div class="modal-heading">
+                    <span class="modal-category" id="modalCategory"></span>
+                    <h3 id="modalTitle"></h3>
+                    <div class="modal-tags" id="modalTags"></div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="modal-icon-btn close" id="closeModal" aria-label="Close project details" title="Close">
+                        <i class="ri-close-line" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </header>
 
-            <span class="close" id="closeModal">&times;</span>
+            <div class="modal-body">
+                <div class="modal-gallery">
+                    <div class="media-stage" id="mediaStage">
+                        <div class="project-media" id="mediaContainer"></div>
+                        <span class="stage-loader" aria-hidden="true"></span>
+                        <span class="stage-badge" id="mediaType"></span>
+                        <button type="button" class="stage-btn stage-expand" id="mediaExpand" aria-label="View fullscreen" title="Fullscreen">
+                            <i class="ri-fullscreen-line" aria-hidden="true"></i>
+                        </button>
+                        <button type="button" class="stage-btn stage-nav prev" id="mediaPrev" aria-label="Previous media">
+                            <i class="ri-arrow-left-s-line" aria-hidden="true"></i>
+                        </button>
+                        <button type="button" class="stage-btn stage-nav next" id="mediaNext" aria-label="Next media">
+                            <i class="ri-arrow-right-s-line" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <div class="gallery-bar">
+                        <span id="mediaCounter" class="media-counter" aria-live="polite"></span>
+                        <span class="gallery-hint"><kbd>←</kbd> <kbd>→</kbd> to browse · <kbd>Esc</kbd> to close</span>
+                    </div>
+                    <div class="media-thumbs" id="mediaThumbs"></div>
+                </div>
 
-            <h3 id="modalTitle"></h3>
-
-            <div class="project-media" id="mediaContainer"></div>
-
-            <div class="media-controls">
-                <button id="mediaPrev" class="media-btn">
-                    <i class='bx bx-chevron-left'></i>
-                </button>
-
-                <span id="mediaCounter" class="media-counter"></span>
-
-                <button id="mediaNext" class="media-btn">
-                    <i class='bx bx-chevron-right'></i>
-                </button>
+                <div class="modal-info">
+                    <section class="info-block">
+                        <h4><i class="ri-file-text-line" aria-hidden="true"></i>About the project</h4>
+                        <p id="modalSummary"></p>
+                    </section>
+                    <section class="info-block">
+                        <h4><i class="ri-star-line" aria-hidden="true"></i>Key Features <span class="info-count" id="featureCount"></span></h4>
+                        <ul id="modalFeatures"></ul>
+                    </section>
+                </div>
             </div>
 
-            <div class="project-summary">
-                <p id="modalSummary"></p>
-                <ul id="modalFeatures"></ul>
-            </div>
-
+            <footer class="modal-footer">
+                <button type="button" class="project-step prev" id="prevProject">
+                    <i class="ri-arrow-left-line" aria-hidden="true"></i>
+                    <span><small>Previous project</small><strong></strong></span>
+                </button>
+                <button type="button" class="project-step next" id="nextProject">
+                    <span><small>Next project</small><strong></strong></span>
+                    <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                </button>
+            </footer>
         </div>
     </div>
-    <div class="fullscreen-media" id="fullscreenMedia">
-        <span class="fs-close" id="fsClose">&times;</span>
+    <div class="fullscreen-media" id="fullscreenMedia" role="dialog" aria-modal="true" aria-label="Media viewer">
+        <p class="fs-caption" id="fsCaption"></p>
+        <button type="button" class="fs-close" id="fsClose" aria-label="Close media viewer">
+            <i class="ri-close-line" aria-hidden="true"></i>
+        </button>
 
         <div class="fs-content" id="fsContent"></div>
 
         <div class="fs-controls">
-            <button id="fsPrev" class="media-btn">
-                <i class='bx bx-chevron-left'></i>
+            <button type="button" id="fsPrev" class="media-btn" aria-label="Previous media">
+                <i class="ri-arrow-left-s-line" aria-hidden="true"></i>
             </button>
 
             <span id="fsCounter" class="media-counter"></span>
 
-            <button id="fsNext" class="media-btn">
-                <i class='bx bx-chevron-right'></i>
+            <button type="button" id="fsNext" class="media-btn" aria-label="Next media">
+                <i class="ri-arrow-right-s-line" aria-hidden="true"></i>
             </button>
         </div>
     </div>
 </section>
 
 <section class="contact" id="contact">
+    <!-- dashboard:contact -->
     <h2 class="section-title">Contact <span>Me</span></h2>
-    <form action="https://formspree.io/f/xnqebkln" method="post" autocomplete="off" style="max-width:700px;margin:0 auto">
-        <input type="text" name="Full Name" placeholder="Full Name" required autocomplete="off" style="width:100%;margin-bottom:1.5rem;padding:1.2rem;border-radius:1rem">
-        <input type="email" name="Email" placeholder="Email Address" required autocomplete="off" style="width:100%;margin-bottom:1.5rem;padding:1.2rem;border-radius:1rem">
-        <input type="text" name="Subject" placeholder="Subject" required autocomplete="off" style="width:100%;margin-bottom:1.5rem;padding:1.2rem;border-radius:1rem">
-        <textarea name="Message" placeholder="Message" rows="6" required autocomplete="off" style="width:100%;margin-bottom:2rem;padding:1.2rem;border-radius:1rem"></textarea>
-        <button type="submit" class="btn">Send Message</button>
+    <p class="section-subtitle">Have a project in mind or want to work together? Send me a message.</p>
+    <form action="https://formspree.io/f/xnqebkln" method="post">
+        <label class="sr-only" for="contact-name">Full Name</label>
+        <input type="text" id="contact-name" name="Full Name" placeholder="Full Name" required autocomplete="name">
+        <label class="sr-only" for="contact-email">Email Address</label>
+        <input type="email" id="contact-email" name="Email" placeholder="Email Address" required autocomplete="email">
+        <label class="sr-only" for="contact-subject">Subject</label>
+        <input type="text" id="contact-subject" name="Subject" placeholder="Subject" required autocomplete="off">
+        <label class="sr-only" for="contact-message">Message</label>
+        <textarea id="contact-message" name="Message" placeholder="Message" rows="6" required></textarea>
+        <button type="submit" class="btn"><i class="ri-send-plane-line" aria-hidden="true"></i> Send Message</button>
+        <p class="form-status" aria-live="polite"></p>
     </form>
+    <!-- /dashboard:contact -->
 </section>
+</main>
 
 <footer>
-    © 2026 Yousef Ismail All rights reserved
+    <!-- dashboard:footer -->
+    <div class="footer-links">
+        <a href="https://www.linkedin.com/in/yousef-ismail-7918b1242/" target="_blank" rel="noopener" aria-label="LinkedIn profile"><i class="ri-linkedin-fill" aria-hidden="true"></i></a>
+    </div>
+    <p>© <span id="year">2026</span> Yousef Ismail All rights reserved</p>
+    <!-- /dashboard:footer -->
 </footer>
 
-<script src="JavaScript/script.js"></script>
+<button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="ri-arrow-up-line" aria-hidden="true"></i>
+</button>
+
+<script src="JavaScript/script.js" defer></script>
+<script src="JavaScript/forge-showcase.js" defer></script>
 </body>
 </html>
