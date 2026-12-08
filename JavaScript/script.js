@@ -1,5 +1,9 @@
 document.documentElement.classList.add('js')
 
+// Projects archived from the dashboard stay in the markup but never reach the page,
+// so counts, See More, popups and #project links all ignore them
+document.querySelectorAll('.project[data-archived]').forEach(project => project.remove())
+
 const root = document.documentElement
 const header = document.querySelector('.header')
 const menuBtn = document.querySelector('#menu-icon')

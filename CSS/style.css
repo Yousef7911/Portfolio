@@ -947,7 +947,8 @@ section {
     gap: 2.8rem;
 }
 
-.project.is-collapsed {
+.project.is-collapsed,
+.project[data-archived] {
     display: none;
 }
 
