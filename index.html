@@ -35,6 +35,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.css" integrity="sha512-kJlvECunwXftkPwyvHbclArO8wszgBGisiLeuDFwNM8ws+wKIw0sv1os3ClWZOcrEB2eRXULYUsm8OVRGJKwGA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="CSS/style.css">
     <link rel="stylesheet" href="CSS/forge-showcase.css">
+    <link rel="stylesheet" href="CSS/effects.css">
+    <link rel="stylesheet" href="CSS/interactive.css">
 </head>
 <body>
 <a href="#main" class="skip-link">Skip to content</a>
@@ -187,14 +189,16 @@
                 <div class="skill">C++</div>
             </div>
         </div>
-        <div class="skill-group">
-            <h3><i class="ri-gamepad-line" aria-hidden="true"></i>Game Engines</h3>
+        <div class="skill-group" data-color="#f472b6">
+            <h3><i class="ri-goggles-line" aria-hidden="true"></i>XR &amp; VR</h3>
             <div class="skill-items">
-                <div class="skill">Unity Engine</div>
-                <div class="skill">Unreal Engine</div>
+                <div class="skill">OpenXR</div>
+                <div class="skill">Meta Quest</div>
+                <div class="skill">Oculus Interaction SDK</div>
+                <div class="skill">Hand Tracking</div>
             </div>
         </div>
-        <div class="skill-group">
+        <div class="skill-group" data-color="#2f8cff">
             <h3><i class="ri-tools-line" aria-hidden="true"></i>Unity Tools</h3>
             <div class="skill-items">
                 <div class="skill">Scriptable Objects</div>
@@ -209,17 +213,14 @@
                 <div class="skill">DOTS</div>
             </div>
         </div>
-        <div class="skill-group">
-            <h3><i class="ri-hammer-line" aria-hidden="true"></i>Unreal Tools</h3>
+        <div class="skill-group" data-color="#34c77b">
+            <h3><i class="ri-gamepad-line" aria-hidden="true"></i>Game Engines</h3>
             <div class="skill-items">
-                <div class="skill">Data Assets</div>
-                <div class="skill">UMG</div>
-                <div class="skill">Sequencer</div>
-                <div class="skill">Localization Dashboard</div>
-                <div class="skill">State Tree</div>
+                <div class="skill">Unity Engine</div>
+                <div class="skill">Unreal Engine</div>
             </div>
         </div>
-        <div class="skill-group">
+        <div class="skill-group" data-color="#ff8a30">
             <h3><i class="ri-global-line" aria-hidden="true"></i>Networking &amp; Integration</h3>
             <div class="skill-items">
                 <div class="skill">Unity Netcode for GameObjects</div>
@@ -236,16 +237,17 @@
                 <div class="skill">UDP Host Discovery</div>
             </div>
         </div>
-        <div class="skill-group">
-            <h3><i class="ri-goggles-line" aria-hidden="true"></i>XR &amp; VR</h3>
+        <div class="skill-group" data-color="#f2c14e">
+            <h3><i class="ri-hammer-line" aria-hidden="true"></i>Unreal Tools</h3>
             <div class="skill-items">
-                <div class="skill">OpenXR</div>
-                <div class="skill">Meta Quest</div>
-                <div class="skill">Oculus Interaction SDK</div>
-                <div class="skill">Hand Tracking</div>
+                <div class="skill">Data Assets</div>
+                <div class="skill">UMG</div>
+                <div class="skill">Sequencer</div>
+                <div class="skill">Localization Dashboard</div>
+                <div class="skill">State Tree</div>
             </div>
         </div>
-        <div class="skill-group">
+        <div class="skill-group" data-color="#a879ff">
             <h3><i class="ri-cloud-line" aria-hidden="true"></i>Backend (Unity Gaming Services)</h3>
             <div class="skill-items">
                 <div class="skill">Player Authentication</div>
@@ -262,7 +264,7 @@
                 <div class="skill">User Reporting</div>
             </div>
         </div>
-        <div class="skill-group">
+        <div class="skill-group" data-color="#22d3ee">
             <h3><i class="ri-stack-line" aria-hidden="true"></i>Architecture &amp; Tools</h3>
             <div class="skill-items">
                 <div class="skill">Dependency Injection (Zenject)</div>
@@ -345,10 +347,10 @@
                         <span class="layer-meta">16 systems · Tools, UI, Validation</span>
                     </button>
                     <span class="layer-store" data-store="soon" tabindex="0" aria-label="The Core on the Unity Asset Store, coming soon"><i class="ri-store-2-line" aria-hidden="true"></i><span>Store</span></span>
-                    <button type="button" class="stack-layer" data-tab="forge-tools" style="--layer: var(--forge-setup)">
+                    <div class="stack-layer is-static" style="--layer: var(--forge-setup)">
                         <span class="layer-name"><i class="ri-download-2-line" aria-hidden="true"></i>Setup</span>
                         <span class="layer-meta">Required Packages</span>
-                    </button>
+                    </div>
                     <span class="layer-store" data-store="soon" tabindex="0" aria-label="The Setup on the Unity Asset Store, coming soon"><i class="ri-store-2-line" aria-hidden="true"></i><span>Store</span></span>
                 </div>
                 <button type="button" class="stack-validation" data-tab="forge-validation">
@@ -385,49 +387,49 @@
                 <div class="forge-card"><b>DI</b><h4>Dependency Injection</h4><p>One shared installer convention means wiring a new system is one line in one place, not bespoke bootstrap code.</p></div>
                 <div class="forge-card"><b>EV</b><h4>Events</h4><p>Decoupled event channels with a custom inspector that traces every caller, so nobody hunts for who raised what.</p></div>
                 <div class="forge-card"><b>AM</b><h4>Asset Management</h4><p>One Load call works the same from the Inspector, Resources or Addressables. Switching later is a data change.</p></div>
-                <div class="forge-card"><b>FA</b><h4>Factory</h4><p>An open generic: any Component type gets factory support for free, with no per-prefab factory classes.</p></div>
-                <div class="forge-card"><b>OP</b><h4>Object Pool</h4><p>Construction is decoupled through the Factory, so how objects are built can change without touching the pool.</p></div>
-                <div class="forge-card"><b>SP</b><h4>Spawn</h4><p>One Clear() tears down every registered spawner uniformly, with no per-pool cleanup bookkeeping.</p></div>
-                <div class="forge-card"><b>IN</b><h4>Input</h4><p>Input Actions map straight to event channels, so listeners never touch the Input API and rebinding is a data change.</p></div>
-                <div class="forge-card"><b>TM</b><h4>Timer</h4><p>Data-driven duration, unit and looping instead of magic-number waits scattered through coroutines.</p></div>
+                <div class="forge-card" data-links="Asset Management"><b>FA</b><h4>Factory</h4><p>An open generic: any Component type gets factory support for free, with no per-prefab factory classes.</p></div>
+                <div class="forge-card" data-links="Asset Management, Factory"><b>OP</b><h4>Object Pool</h4><p>Construction is decoupled through the Factory, so how objects are built can change without touching the pool.</p></div>
+                <div class="forge-card" data-links="Asset Management, Factory, Object Pool"><b>SP</b><h4>Spawn</h4><p>One Clear() tears down every registered spawner uniformly, with no per-pool cleanup bookkeeping.</p></div>
+                <div class="forge-card" data-links="Events"><b>IN</b><h4>Input</h4><p>Input Actions map straight to event channels, so listeners never touch the Input API and rebinding is a data change.</p></div>
+                <div class="forge-card" data-links="Events"><b>TM</b><h4>Timer</h4><p>Data-driven duration, unit and looping instead of magic-number waits scattered through coroutines.</p></div>
                 <div class="forge-card"><b>SV</b><h4>Save</h4><p>Human-readable JSON in the editor and compressed binary in builds, from the same call site.</p></div>
                 <div class="forge-card"><b>TW</b><h4>Tween</h4><p>Reusable ScriptableObject presets make animation values designer-tunable instead of hard-coded inline.</p></div>
-                <div class="forge-card"><b>SC</b><h4>Scene Management</h4><p>Scenes are referenced by a semantic SceneType, not build indices that break when Build Settings is reordered.</p></div>
+                <div class="forge-card" data-links="Audio, Tween"><b>SC</b><h4>Scene Management</h4><p>Scenes are referenced by a semantic SceneType, not build indices that break when Build Settings is reordered.</p></div>
                 <div class="forge-card"><b>ST</b><h4>Settings</h4><p>Appliers turn audio, display, graphics, controls, accessibility and language options into engine calls automatically.</p></div>
-                <div class="forge-card"><b>AU</b><h4>Audio</h4><p>One AudioManager facade with a mixer that routes music, SFX and voice to separate channels.</p></div>
+                <div class="forge-card" data-links="Asset Management"><b>AU</b><h4>Audio</h4><p>One AudioManager facade with a mixer that routes music, SFX and voice to separate channels.</p></div>
                 <div class="forge-card"><b>SM</b><h4>State Machine</h4><p>Native hierarchical, nested states where hand-rolled FSMs fall back to bool flags and switch statements.</p></div>
             </div>
         </div>
 
         <div class="forge-panel" role="tabpanel" id="forge-gameplay" aria-labelledby="tab-forge-gameplay">
             <div class="forge-grid">
-                <div class="forge-card"><b>UI</b><h4>UI</h4><p>Navigation rules live in a data-driven hierarchy asset, not scattered per-screen conditionals.</p></div>
-                <div class="forge-card"><b>ST</b><h4>Stats</h4><p>Health, Mana and Stamina are all just resource stat configs instead of duplicated bespoke components.</p></div>
-                <div class="forge-card"><b>BF</b><h4>Buff</h4><p>Buffs layer on top of Stats through one static call, so Stats carries zero modifier logic.</p></div>
-                <div class="forge-card"><b>IX</b><h4>Interaction</h4><p>One IInteractable contract shares a single detection and input pipeline, with one-shot and cooldown rules.</p></div>
-                <div class="forge-card"><b>IV</b><h4>Inventory</h4><p>Items are saved by a stable ID resolved through a database, so save files survive content reordering.</p></div>
-                <div class="forge-card"><b>EQ</b><h4>Equipment</h4><p>The effect of equipping is pure listener code, so a new item never requires touching the system.</p></div>
-                <div class="forge-card"><b>CR</b><h4>Currency</h4><p>An explicit uncapped wallet counter, distinct from a capped stat or an inventory stack.</p></div>
-                <div class="forge-card"><b>SH</b><h4>Shop</h4><p>Built on Inventory and Currency at once, without either system knowing the Shop exists.</p></div>
-                <div class="forge-card"><b>QT</b><h4>Quest</h4><p>Objectives with prerequisites, where wiring a new event into a quest is one call from that event's listener.</p></div>
-                <div class="forge-card"><b>DL</b><h4>Dialogue</h4><p>Runs real Ink stories, the branching format used in shipped narrative games, with or without choices.</p></div>
+                <div class="forge-card" data-links="Events, Factory, Spawn, Timer, Tween"><b>UI</b><h4>UI</h4><p>Navigation rules live in a data-driven hierarchy asset, not scattered per-screen conditionals.</p></div>
+                <div class="forge-card" data-links="Events"><b>ST</b><h4>Stats</h4><p>Health, Mana and Stamina are all just resource stat configs instead of duplicated bespoke components.</p></div>
+                <div class="forge-card" data-links="Stats"><b>BF</b><h4>Buff</h4><p>Buffs layer on top of Stats through one static call, so Stats carries zero modifier logic.</p></div>
+                <div class="forge-card" data-links="Events"><b>IX</b><h4>Interaction</h4><p>One IInteractable contract shares a single detection and input pipeline, with one-shot and cooldown rules.</p></div>
+                <div class="forge-card" data-links="Asset Management, Events"><b>IV</b><h4>Inventory</h4><p>Items are saved by a stable ID resolved through a database, so save files survive content reordering.</p></div>
+                <div class="forge-card" data-links="Events"><b>EQ</b><h4>Equipment</h4><p>The effect of equipping is pure listener code, so a new item never requires touching the system.</p></div>
+                <div class="forge-card" data-links="Events"><b>CR</b><h4>Currency</h4><p>An explicit uncapped wallet counter, distinct from a capped stat or an inventory stack.</p></div>
+                <div class="forge-card" data-links="Currency, Inventory"><b>SH</b><h4>Shop</h4><p>Built on Inventory and Currency at once, without either system knowing the Shop exists.</p></div>
+                <div class="forge-card" data-links="Events"><b>QT</b><h4>Quest</h4><p>Objectives with prerequisites, where wiring a new event into a quest is one call from that event's listener.</p></div>
+                <div class="forge-card" data-links="Events"><b>DL</b><h4>Dialogue</h4><p>Runs real Ink stories, the branching format used in shipped narrative games, with or without choices.</p></div>
             </div>
         </div>
 
         <div class="forge-panel" role="tabpanel" id="forge-multiplayer" aria-labelledby="tab-forge-multiplayer">
             <h4 class="forge-subheading">Network Systems <span>11</span></h4>
             <div class="forge-grid">
-                <div class="forge-card"><b>SE</b><h4>Session</h4><p>One SessionManager starts a session on Dedicated Server, Listen Server or Distributed Authority. Code never branches on topology.</p></div>
-                <div class="forge-card"><b>AU</b><h4>Authentication</h4><p>Six sign-in methods behind one manager, anonymous by default, with one player ID for every service.</p></div>
-                <div class="forge-card"><b>PM</b><h4>Player Management</h4><p>A replicated roster with a player cap, build-version check, spawning, kick and ready flags.</p></div>
+                <div class="forge-card" data-links="Authentication"><b>SE</b><h4>Session</h4><p>One SessionManager starts a session on Dedicated Server, Listen Server or Distributed Authority. Code never branches on topology.</p></div>
+                <div class="forge-card" data-links="Events"><b>AU</b><h4>Authentication</h4><p>Six sign-in methods behind one manager, anonymous by default, with one player ID for every service.</p></div>
+                <div class="forge-card" data-links="Authentication, Asset Management"><b>PM</b><h4>Player Management</h4><p>A replicated roster with a player cap, build-version check, spawning, kick and ready flags.</p></div>
                 <div class="forge-card"><b>SS</b><h4>State Sync</h4><p>Late joiners, reconnects and mid-game spawns receive the authority's current state from one base class.</p></div>
-                <div class="forge-card"><b>LB</b><h4>Lobby</h4><p>The lobby is also the network session: create, browse, join by code or quick join, lock and kick in one flow.</p></div>
-                <div class="forge-card"><b>MM</b><h4>Matchmaking</h4><p>Queue search or quick match with cancel and timeout, plus group tickets so a party lands in one match.</p></div>
-                <div class="forge-card"><b>FR</b><h4>Friends</h4><p>Friend list, presence, lobby invites and ask-to-join, the same for anonymous and username accounts.</p></div>
-                <div class="forge-card"><b>PT</b><h4>Party</h4><p>A leader-led private group that follows its leader into lobbies and searches for a match as one.</p></div>
-                <div class="forge-card"><b>CH</b><h4>Chat</h4><p>Session, whisper and party chat with length and rate limits and local mutes, through one message event.</p></div>
-                <div class="forge-card"><b>LD</b><h4>Leaderboard</h4><p>Ranked tiers with instant promotion and demotion, and a monthly reset that acts as the season.</p></div>
-                <div class="forge-card"><b>CS</b><h4>Cloud Save</h4><p>Account data that follows the player to any device, refusing a save over another device's newer change.</p></div>
+                <div class="forge-card" data-links="Authentication, Player Management, Session, Events, Scene Management"><b>LB</b><h4>Lobby</h4><p>The lobby is also the network session: create, browse, join by code or quick join, lock and kick in one flow.</p></div>
+                <div class="forge-card" data-links="Authentication, Lobby, Session, Events, State Machine"><b>MM</b><h4>Matchmaking</h4><p>Queue search or quick match with cancel and timeout, plus group tickets so a party lands in one match.</p></div>
+                <div class="forge-card" data-links="Authentication, Lobby, Events"><b>FR</b><h4>Friends</h4><p>Friend list, presence, lobby invites and ask-to-join, the same for anonymous and username accounts.</p></div>
+                <div class="forge-card" data-links="Authentication, Friends, Lobby, Matchmaking, Events"><b>PT</b><h4>Party</h4><p>A leader-led private group that follows its leader into lobbies and searches for a match as one.</p></div>
+                <div class="forge-card" data-links="Authentication, Party, Player Management, Events"><b>CH</b><h4>Chat</h4><p>Session, whisper and party chat with length and rate limits and local mutes, through one message event.</p></div>
+                <div class="forge-card" data-links="Authentication, Asset Management, Events"><b>LD</b><h4>Leaderboard</h4><p>Ranked tiers with instant promotion and demotion, and a monthly reset that acts as the season.</p></div>
+                <div class="forge-card" data-links="Authentication"><b>CS</b><h4>Cloud Save</h4><p>Account data that follows the player to any device, refusing a save over another device's newer change.</p></div>
             </div>
             <div class="forge-bridges">
                 <div>
@@ -444,16 +446,16 @@
 
         <div class="forge-panel" role="tabpanel" id="forge-ugs" aria-labelledby="tab-forge-ugs">
             <div class="forge-grid">
-                <div class="forge-card"><b>CC</b><h4>Cloud Code</h4><p>Each server function is an asset you call from the game, which makes leaderboard scores and protected Cloud Save data trustworthy.</p></div>
-                <div class="forge-card"><b>RC</b><h4>Remote Config</h4><p>Every value is a typed key asset, pushed to the Dashboard from the Inspector and compared with it by Validation.</p></div>
-                <div class="forge-card"><b>CD</b><h4>Content Delivery</h4><p>Addressables content delivered after release, from Unity CCD or your own server, with download sizes and catalog updates.</p></div>
-                <div class="forge-card"><b>AN</b><h4>Analytics</h4><p>Custom events as assets, recorded straight from event channels with no code, and only after the player consents.</p></div>
-                <div class="forge-card"><b>GO</b><h4>Game Overrides</h4><p>Remote Config values for chosen players or a period, with rollout and A/B variants, kept as assets and pushed to the Dashboard.</p></div>
-                <div class="forge-card"><b>TR</b><h4>Triggers</h4><p>Server code that runs on a sign-up, a score, a schedule or a custom event, set up as assets with no game code.</p></div>
-                <div class="forge-card"><b>IA</b><h4>In-App Purchases</h4><p>Products priced per currency for every store Unity supports or your own web store, checked on a server before they are granted.</p></div>
-                <div class="forge-card"><b>PN</b><h4>Push Notifications</h4><p>Remote campaigns with audiences and A/B variants as assets, plus local notifications scheduled on the device.</p></div>
-                <div class="forge-card"><b>DG</b><h4>Diagnostics</h4><p>Every crash report carries the game’s context and breadcrumbs from your event channels, following analytics consent.</p></div>
-                <div class="forge-card"><b>UR</b><h4>User Reporting</h4><p>Players send a bug report with a screenshot, a category and the game’s context, straight to the Dashboard.</p></div>
+                <div class="forge-card" data-links="Authentication, Leaderboard"><b>CC</b><h4>Cloud Code</h4><p>Each server function is an asset you call from the game, which makes leaderboard scores and protected Cloud Save data trustworthy.</p></div>
+                <div class="forge-card" data-links="Authentication, Events"><b>RC</b><h4>Remote Config</h4><p>Every value is a typed key asset, pushed to the Dashboard from the Inspector and compared with it by Validation.</p></div>
+                <div class="forge-card" data-links="Events"><b>CD</b><h4>Content Delivery</h4><p>Addressables content delivered after release, from Unity CCD or your own server, with download sizes and catalog updates.</p></div>
+                <div class="forge-card" data-links="Authentication, Events"><b>AN</b><h4>Analytics</h4><p>Custom events as assets, recorded straight from event channels with no code, and only after the player consents.</p></div>
+                <div class="forge-card" data-links="Events, Save, Remote Config"><b>GO</b><h4>Game Overrides</h4><p>Remote Config values for chosen players or a period, with rollout and A/B variants, kept as assets and pushed to the Dashboard.</p></div>
+                <div class="forge-card" data-links="Authentication, Cloud Code"><b>TR</b><h4>Triggers</h4><p>Server code that runs on a sign-up, a score, a schedule or a custom event, set up as assets with no game code.</p></div>
+                <div class="forge-card" data-links="Authentication, Events, Cloud Code"><b>IA</b><h4>In-App Purchases</h4><p>Products priced per currency for every store Unity supports or your own web store, checked on a server before they are granted.</p></div>
+                <div class="forge-card" data-links="Authentication, Analytics, Events"><b>PN</b><h4>Push Notifications</h4><p>Remote campaigns with audiences and A/B variants as assets, plus local notifications scheduled on the device.</p></div>
+                <div class="forge-card" data-links="Authentication, Analytics, Events"><b>DG</b><h4>Diagnostics</h4><p>Every crash report carries the game’s context and breadcrumbs from your event channels, following analytics consent.</p></div>
+                <div class="forge-card" data-links="Authentication, Diagnostics"><b>UR</b><h4>User Reporting</h4><p>Players send a bug report with a screenshot, a category and the game’s context, straight to the Dashboard.</p></div>
             </div>
             <p class="forge-note"><i class="ri-information-line" aria-hidden="true"></i>Works with or without the multiplayer layer, single-player games included. What lives in the Dashboard is kept as assets in the project and compared with the live Dashboard by Validation.</p>
         </div>
@@ -508,6 +510,7 @@
 <section id="projects">
     <!-- dashboard:projects-heading -->
     <h2 class="section-title">Featured <span>Projects</span></h2>
+    <div class="project-filters" data-filters="PC, VR, Digital Twin, 2D, Multiplayer, Mobile" hidden></div>
     <!-- /dashboard:projects-heading -->
     <div class="project-category" data-category="professional">
         <h3 class="category-title"><i class="ri-briefcase-4-line" aria-hidden="true"></i>Professional <span class="category-count"></span></h3>
@@ -523,7 +526,9 @@
                     data-video="Media/Games/VR Shooting Range/VRSR_Video.mp4"
                     data-images="Media/Games/VR Shooting Range/VRSR_1.jpg,Media/Games/VR Shooting Range/VRSR_2.jpg,Media/Games/VR Shooting Range/VRSR_3.jpg,Media/Games/VR Shooting Range/VRSR_4.jpg,Media/Games/VR Shooting Range/VRSR_5.jpg,Media/Games/VR Shooting Range/VRSR_6.jpg"
                     data-summary="VR Shooting Range (VR SR) is a scenario-based firearms training simulator built in Unity for VR and PC, connecting to an external training management system over a WebSocket gateway to load scenarios, track sessions and report results back in real time. Trainees engage static, moving and in-vehicle targets across multiple ranges, with a body-zone hit detection and scoring system that evaluates shot placement, reaction time and rule-of-engagement infractions for every run."
-                    data-features="Scenario-based training sessions loaded dynamically from an external training management system over a WebSocket gateway,Body-zone hit detection and scoring system evaluating shot placement reaction time and tactical infractions,Static moving and in-vehicle target types with configurable spawn and movement patterns,Enemy AI with cover-seeking behaviour health and combat states driving reactive engagements,Scenario timers countdowns and end conditions that report session results back to the training gateway,Built on Unity's OpenXR pipeline for VR headsets alongside a PC-compatible control scheme">
+                    data-features="Scenario-based training sessions loaded dynamically from an external training management system over a WebSocket gateway,Body-zone hit detection and scoring system evaluating shot placement reaction time and tactical infractions,Static moving and in-vehicle target types with configurable spawn and movement patterns,Enemy AI with cover-seeking behaviour health and combat states driving reactive engagements,Scenario timers countdowns and end conditions that report session results back to the training gateway,Built on Unity's OpenXR pipeline for VR headsets alongside a PC-compatible control scheme"
+                    data-skills="C#, OpenXR, Meta Quest, Oculus Interaction SDK, Hand Tracking, Scriptable Objects, UI Toolkit, Input System, Localization Tables, Unity Engine"
+                    data-filters="VR, PC">
                 See More
             </button>
         </article>
@@ -538,7 +543,9 @@
                     data-video="Media/Games/VRC/VRC_Video.mp4"
                     data-images="Media/Games/VRC/VRC_1.jpg,Media/Games/VRC/VRC_2.jpg,Media/Games/VRC/VRC_3.jpg,Media/Games/VRC/VRC_4.jpg,Media/Games/VRC/VRC_5.jpg,Media/Games/VRC/VRC_6.jpg"
                     data-summary="The Virtual Reality Cleanroom (VRC) is a groundbreaking immersive VR training solution designed to help pharmacy professionals boost their sterile compounding skills through on-demand virtual training. This first-of-its-kind platform in Canada addresses the critical challenge of ensuring compliance and skill mastery in sterile compounding for hospital and compounding pharmacies. The system allows pharmacists and technicians to practice essential protocols, including garbing, hand hygiene, and laminar flow hood cleaning, in a realistic virtual environment with real-time feedback to ensure precise adherence to sterile protocols."
-                    data-features="Realistic virtual cleanroom environment replicating pharmaceutical standards,Hand hygiene training with step-by-step protocols,Surface cleaning using various cleaning tools,Dynamic cleaning system working on any surface with any tool,Modular objectives system orchestrating interactions and steps,Immersive hand tracking and interaction mechanics">
+                    data-features="Realistic virtual cleanroom environment replicating pharmaceutical standards,Hand hygiene training with step-by-step protocols,Surface cleaning using various cleaning tools,Dynamic cleaning system working on any surface with any tool,Modular objectives system orchestrating interactions and steps,Immersive hand tracking and interaction mechanics"
+                    data-skills="C#, OpenXR, Meta Quest, Oculus Interaction SDK, Hand Tracking, Scriptable Objects, UGUI, Input System, Unity Engine, Dependency Injection (Zenject), Event-Driven Design, Editor Tooling"
+                    data-filters="VR">
                 See More
             </button>
         </article>
@@ -553,7 +560,9 @@
                     data-video="Media/Games/Airport Simulation/AS_Video.mp4"
                     data-images="Media/Games/Airport Simulation/AS_1.jpg,Media/Games/Airport Simulation/AS_2.jpg,Media/Games/Airport Simulation/AS_3.jpg,Media/Games/Airport Simulation/AS_4.jpg,Media/Games/Airport Simulation/AS_5.jpg,Media/Games/Airport Simulation/AS_6.jpg"
                     data-summary="An interactive digital twin of a major international airport's critical infrastructure, built in Unity for both Meta Quest VR and PC. Users explore a detailed 3D model of the airport exterior and step inside its technical facilities, including the data center, network operations center, power control, medium-voltage, battery, pump and security rooms, to inspect equipment in its real context. Live operational data such as power consumption, energy usage, alarms, door states and environmental readings is pulled from the facility's infrastructure management platform and shown on in-world dashboards, turning raw monitoring data into a clear, spatial experience."
-                    data-features="Single codebase running on Meta Quest VR and Windows PC with automatic platform setup,Live REST integration with a data center infrastructure management platform,Service-layer architecture with swappable live and simulated data sources,Explorable airport exterior and 10+ technical rooms with door-based teleportation,Interactive main menu map with pulsing outlines and an orbit camera,Real-time rack dashboards for CPU memory network temperature and uptime">
+                    data-features="Single codebase running on Meta Quest VR and Windows PC with automatic platform setup,Live REST integration with a data center infrastructure management platform,Service-layer architecture with swappable live and simulated data sources,Explorable airport exterior and 10+ technical rooms with door-based teleportation,Interactive main menu map with pulsing outlines and an orbit camera,Real-time rack dashboards for CPU memory network temperature and uptime"
+                    data-skills="C#, OpenXR, Meta Quest, Oculus Interaction SDK, Scriptable Objects, UGUI, Input System, Unity Engine, REST APIs, WebSocket"
+                    data-filters="VR, Digital Twin, PC">
                 See More
             </button>
         </article>
@@ -567,7 +576,9 @@
                     data-title="VR ERT"
                     data-images="Media/Games/VR EMT/VREMT_1.jpg,Media/Games/VR EMT/VREMT_2.jpg,Media/Games/VR EMT/VREMT_3.jpg,Media/Games/VR EMT/VREMT_4.jpg,Media/Games/VR EMT/VREMT_5.jpg,Media/Games/VR EMT/VREMT_6.jpg"
                     data-summary="VR Emergency Response Training (VR EMT) is an immersive Meta Quest training experience that places enterprise staff inside a realistic virtual office to safely rehearse how to respond to real emergencies. Trainees physically walk the space, grab objects with their hands, and work through a guided, modular sequence of steps for each scenario, with a persistent heads-up display, a rotating compass to the next objective, and full voice-over narration along the way. The experience ships as five self-contained modules, an orientation plus Fire, Earthquake, Pandemic/Workforce Disruption and Security Incident/Business Continuity scenarios, each ending in a scored knowledge-check quiz so training outcomes can be measured rather than just attendance."
-                    data-features="Five self-contained training modules covering orientation fire earthquake pandemic and security scenarios,Hand-tracking and VR controller interactions for grabbing objects pulling pins and taking cover,Persistent in-headset HUD showing the current step counter and a preview of the next step,Rotating on-screen compass that always points toward the current objective,Full voice-over narration guiding trainees through every step,Scored knowledge-check quiz at the end of each module for measurable training outcomes">
+                    data-features="Five self-contained training modules covering orientation fire earthquake pandemic and security scenarios,Hand-tracking and VR controller interactions for grabbing objects pulling pins and taking cover,Persistent in-headset HUD showing the current step counter and a preview of the next step,Rotating on-screen compass that always points toward the current objective,Full voice-over narration guiding trainees through every step,Scored knowledge-check quiz at the end of each module for measurable training outcomes"
+                    data-skills="C#, OpenXR, Meta Quest, Oculus Interaction SDK, Hand Tracking, UGUI, Input System, Unity Engine"
+                    data-filters="VR">
                 See More
             </button>
         </article>
@@ -576,13 +587,15 @@
                 <img src="Media/Games/Fruithalla/Fruithalla.png" alt="Fruithalla" loading="lazy" decoding="async">
             </div>
             <h4>Fruithalla</h4>
-            <p>3D, Third-person shooter, Funny </p>
+            <p>3D, Third-person shooter, Funny</p>
             <button type="button" class="see-more"
                     data-title="Fruithalla"
                     data-video="Media/Games/Fruithalla/Fruithalla_Video.mp4"
                     data-images="Media/Games/Fruithalla/Fruithalla_1.png,Media/Games/Fruithalla/Fruithalla_2.png,Media/Games/Fruithalla/Fruithalla_3.png,Media/Games/Fruithalla/Fruithalla_4.png,Media/Games/Fruithalla/Fruithalla_5.png,Media/Games/Fruithalla/Fruithalla_6.png"
                     data-summary="A third-person action shooter built in Unity where players face escalating waves of enemies while competing against an AI opponent for kill dominance. The game focuses on modular system design, combining real-time combat, AI behavior, and live-tunable progression systems. All core systems are architected for scalability, maintainability, and production-ready workflows."
-                    data-features="Modular Game Systems Architecture,Wave-Based Enemy Spawning,Remote Config Integration,Cloud Save & Authentication,Custom Loading System with Visual Feedback,State Machine-Driven Player Logic">
+                    data-features="Modular Game Systems Architecture,Wave-Based Enemy Spawning,Remote Config Integration,Cloud Save &amp; Authentication,Custom Loading System with Visual Feedback,State Machine-Driven Player Logic"
+                    data-skills="C#, Scriptable Objects, UGUI, Input System, Timeline, Cinemachine, Unity Engine, Player Authentication, Cloud Save, Dependency Injection (Zenject), Event-Driven Design, Object Pooling, Editor Tooling, DOTween, State Machines"
+                    data-filters="PC">
                 See More
             </button>
         </article>
@@ -597,7 +610,9 @@
                     data-video="Media/Games/360 VMT/VMT_Video.mp4"
                     data-images="Media/Games/360 VMT/VMT_1.jpg,Media/Games/360 VMT/VMT_2.jpg,Media/Games/360 VMT/VMT_3.jpg,Media/Games/360 VMT/VMT_4.jpg,Media/Games/360 VMT/VMT_5.jpg,Media/Games/360 VMT/VMT_6.jpg"
                     data-summary="The 360 Video Management Tool (360 VMT) is a Unity 6 classroom training system where one instructor PC controls a room full of Meta Quest headsets. The instructor manages a media library from a desktop dashboard, pushes 360° videos and images to every headset over the local network, and drives playback for the whole class in sync. Both the instructor and student apps are built from a single project and scene, with the role and platform decided at runtime."
-                    data-features="Instructor PC host with Meta Quest student clients built from one Unity project,Automatic host discovery over UDP broadcast before connecting with Netcode for GameObjects,Media library synced to each headset through a managed nginx server with manifest diffing,Synchronized 360° video playback and a shared instructor pointer across all headsets,Per-headset session state machine tracking connection sync ready and playing states,UI Toolkit dashboard for library management and live device monitoring">
+                    data-features="Instructor PC host with Meta Quest student clients built from one Unity project,Automatic host discovery over UDP broadcast before connecting with Netcode for GameObjects,Media library synced to each headset through a managed nginx server with manifest diffing,Synchronized 360° video playback and a shared instructor pointer across all headsets,Per-headset session state machine tracking connection sync ready and playing states,UI Toolkit dashboard for library management and live device monitoring"
+                    data-skills="C#, OpenXR, Meta Quest, Oculus Interaction SDK, UI Toolkit, Localization Tables, Unity Engine, Event-Driven Design"
+                    data-filters="VR">
                 See More
             </button>
         </article>
@@ -612,7 +627,9 @@
                     data-video="Media/Games/VR Navigation Training/VRNT_Video.mp4"
                     data-images="Media/Games/VR Navigation Training/VRNT_1.jpg,Media/Games/VR Navigation Training/VRNT_2.jpg,Media/Games/VR Navigation Training/VRNT_3.jpg,Media/Games/VR Navigation Training/VRNT_4.jpg,Media/Games/VR Navigation Training/VRNT_5.jpg,Media/Games/VR Navigation Training/VRNT_6.jpg"
                     data-summary="VR Navigation Training (VR NT) is a Meta Quest land navigation trainer that drops trainees at a randomized start point on a terrain and challenges them to reach a randomized endpoint on foot using only a handheld compass and map, the same dead-reckoning skills used in real-world land navigation. A configurable date and time of day drives a dynamic day-night skybox, letting instructors rehearse navigation under anything from daylight to low-light conditions. A mission timer and end-zone detection track performance, and a one-button reset lets the trainee re-roll the terrain and run the scenario again."
-                    data-features="Randomized start and end points picked fresh on the terrain each session,Handheld compass and map UI for real-time dead-reckoning navigation,Configurable date and time of day driving a dynamic day-night skybox,End-zone trigger detection paired with a mission timer tracking time to target,One-button reset that returns the trainee to the start to run it again,Built for Meta Quest with hand tracking and locomotion via the Oculus Interaction SDK">
+                    data-features="Randomized start and end points picked fresh on the terrain each session,Handheld compass and map UI for real-time dead-reckoning navigation,Configurable date and time of day driving a dynamic day-night skybox,End-zone trigger detection paired with a mission timer tracking time to target,One-button reset that returns the trainee to the start to run it again,Built for Meta Quest with hand tracking and locomotion via the Oculus Interaction SDK"
+                    data-skills="C#, OpenXR, Meta Quest, Oculus Interaction SDK, UGUI, Input System, Unity Engine"
+                    data-filters="VR">
                 See More
             </button>
         </article>
@@ -633,7 +650,9 @@
                     data-video="Media/Games/Eftah Topic/ET_Video.mp4"
                     data-images="Media/Games/Eftah Topic/ET_1.png,Media/Games/Eftah Topic/ET_2.png,Media/Games/Eftah Topic/ET_3.png,Media/Games/Eftah Topic/ET_4.png,Media/Games/Eftah Topic/ET_5.png,Media/Games/Eftah Topic/ET_6.png"
                     data-summary="Eftah Topic is a multiplayer mobile conversation card game built in Unity, where friends take turns answering the question on each card, with no winners and no losers, only better conversations. Players create or join public and private rooms over Unity Relay, pick one of four question decks, and answer out loud or by typing, then vote together to move to the next card or end the session. The whole game, from lobbies, friends and sign-in to the game flow, voting and full Arabic and English support, was built in about 5½ hours of active development. That speed is FORGE at work: its ready-made multiplayer systems for sessions, lobbies, authentication, player management, chat and friends meant the networking foundation was done in under two hours, so almost all the time went into the game itself instead of rebuilding multiplayer plumbing."
-                    data-features="Built end to end in about 5½ hours of active development thanks to the FORGE framework's ready-made multiplayer systems,Public and private rooms over Unity Relay with browse quick join and join by code for 2 to 20 players,Four question decks Open Topic 1 Open Topic 2 What If and Tell Us with 120 cards,Answer out loud or by typing with the host choosing the mode and the game deciding the turn order,Unanimous vote for the next card and majority vote to end the session with no winners or losers,Friends list with presence invites and join requests plus anonymous and username sign-in,Full Arabic Egyptian dialect and English support with runtime Arabic text shaping and right-to-left input,Responsive layouts that fit any Android screen size including notches and tall displays">
+                    data-features="Built end to end in about 5½ hours of active development thanks to the FORGE framework's ready-made multiplayer systems,Public and private rooms over Unity Relay with browse quick join and join by code for 2 to 20 players,Four question decks Open Topic 1 Open Topic 2 What If and Tell Us with 120 cards,Answer out loud or by typing with the host choosing the mode and the game deciding the turn order,Unanimous vote for the next card and majority vote to end the session with no winners or losers,Friends list with presence invites and join requests plus anonymous and username sign-in,Full Arabic Egyptian dialect and English support with runtime Arabic text shaping and right-to-left input,Responsive layouts that fit any Android screen size including notches and tall displays"
+                    data-skills="C#, Scriptable Objects, UGUI, Input System, Localization Tables, Unity Engine, Unity Netcode for GameObjects, Unity Relay, Lobby, Friends, Leaderboards, Player Authentication, Cloud Save, Dependency Injection (Zenject), Event-Driven Design, Editor Tooling, Object Pooling, State Machines"
+                    data-filters="Multiplayer, Mobile">
                 See More
             </button>
         </article>
@@ -647,7 +666,9 @@
                     data-title="Neon Ronin Shanghai Protocol"
                     data-images="Media/Games/Neon Ronin Shanghai Protocol/NRSP_1.png,Media/Games/Neon Ronin Shanghai Protocol/NRSP_2.png,Media/Games/Neon Ronin Shanghai Protocol/NRSP_3.png,Media/Games/Neon Ronin Shanghai Protocol/NRSP_4.png,Media/Games/Neon Ronin Shanghai Protocol/NRSP_5.png,Media/Games/Neon Ronin Shanghai Protocol/NRSP_6.png"
                     data-summary="Neon Ronin Shanghai Protocol is a personal third-person action project built in Unity's HDRP, following a katana-wielding ronin through a wind-swept village steeped in fog and lantern light. Currently in early development, it centers on a fluid three-hit melee combo backed by a custom third-person controller."
-                    data-features="Three-hit katana combo plus a special finishing strike,Custom third-person controller for movement jumping and combat,Dynamic wind system with drifting debris and ambient audio,Atmospheric HDRP environment with volumetric fog and lantern-lit shrines">
+                    data-features="Three-hit katana combo plus a special finishing strike,Custom third-person controller for movement jumping and combat,Dynamic wind system with drifting debris and ambient audio,Atmospheric HDRP environment with volumetric fog and lantern-lit shrines"
+                    data-skills="C#, Scriptable Objects, UGUI, Input System, Timeline, Cinemachine, Unity Engine, Dependency Injection (Zenject), Event-Driven Design, DOTween"
+                    data-filters="PC">
                 See More
             </button>
         </article>
@@ -662,7 +683,9 @@
                     data-video="Media/Games/Alien Annihilation - Humans vs AI/AAHA_Video.mp4"
                     data-images="Media/Games/Alien Annihilation - Humans vs AI/AAHA_1.png,Media/Games/Alien Annihilation - Humans vs AI/AAHA_2.png,Media/Games/Alien Annihilation - Humans vs AI/AAHA_3.png,Media/Games/Alien Annihilation - Humans vs AI/AAHA_4.png,Media/Games/Alien Annihilation - Humans vs AI/AAHA_5.png,Media/Games/Alien Annihilation - Humans vs AI/AAHA_6.png"
                     data-summary="Alien Annihilation – Humans vs AI is a third-person shooter where a human player competes directly against an AI agent to eliminate invading aliens. The AI is trained using Unity ML-Agents and is designed to learn from the player’s behavior, adapting its movement and combat decisions in real time. The game focuses on balanced competition, intelligent AI behavior, and an engaging combat experience driven by machine learning techniques."
-                    data-features="Real-time competition between a human player and an AI agent,AI agent trained using Unity ML-Agents with reinforcement learning,Adaptive AI behavior that responds to player strategies,Score tracking system comparing player and AI performance,Smooth third-person shooting mechanics with animations,Customizable keyboard controls for better accessibility">
+                    data-features="Real-time competition between a human player and an AI agent,AI agent trained using Unity ML-Agents with reinforcement learning,Adaptive AI behavior that responds to player strategies,Score tracking system comparing player and AI performance,Smooth third-person shooting mechanics with animations,Customizable keyboard controls for better accessibility"
+                    data-skills="C#, Scriptable Objects, UGUI, Input System, Cinemachine, Localization Tables, ML-Agents, Unity Engine"
+                    data-filters="PC">
                 See More
             </button>
         </article>
@@ -677,7 +700,9 @@
                     data-video="Media/Games/Vengeance of the Fallen/VOTF_Video.mp4"
                     data-images="Media/Games/Vengeance of the Fallen/VOTF_1.PNG,Media/Games/Vengeance of the Fallen/VOTF_2.PNG,Media/Games/Vengeance of the Fallen/VOTF_3.PNG,Media/Games/Vengeance of the Fallen/VOTF_4.PNG,Media/Games/Vengeance of the Fallen/VOTF_5.PNG,Media/Games/Vengeance of the Fallen/VOTF_6.PNG"
                     data-summary="A story driven action RPG set in a dark fantasy open world where players follow Aiden on an epic journey across multiple realms to stop Emperor Maldrak. The game combines fast paced combat deep exploration and narrative progression through cutscenes and dialog systems all supported by a full original story and world lore."
-                    data-features="Open world environments designed for free exploration and discovery,Full original narrative with structured chapters cutscenes and in game dialog,Scalable abilities system integrated with player state machine,Inventory and shop systems for item management and progression,Localization system supporting multiple languages,Hand crafted fantasy world with multiple regions realms and enemy types">
+                    data-features="Open world environments designed for free exploration and discovery,Full original narrative with structured chapters cutscenes and in game dialog,Scalable abilities system integrated with player state machine,Inventory and shop systems for item management and progression,Localization system supporting multiple languages,Hand crafted fantasy world with multiple regions realms and enemy types"
+                    data-skills="C#, Scriptable Objects, UGUI, Input System, Cinemachine, Timeline, Localization Tables, Unity Engine, Ink, DOTween"
+                    data-filters="2D, PC">
                 See More
             </button>
         </article>
@@ -692,7 +717,9 @@
                     data-video="Media/Games/Guardians of the Elements/GOTE_video.gif"
                     data-images="Media/Games/Guardians of the Elements/GOTE_1.png,Media/Games/Guardians of the Elements/GOTE_2.png,Media/Games/Guardians of the Elements/GOTE_3.png,Media/Games/Guardians of the Elements/GOTE_4.png,Media/Games/Guardians of the Elements/GOTE_5.png,Media/Games/Guardians of the Elements/GOTE_6.png"
                     data-summary="Guardians of the Elements is a personal 2D action-platformer currently in early development, where elemental guardians battle through side-scrolling levels filled with enemy monsters. The project started as a technical prototype focused on tight platforming feel, deterministic melee combat, and reusable enemy AI, and currently includes a single test level built from a desert and cave tileset, one playable elemental hero, and several patrolling melee and ranged enemies. The core movement and combat systems are being built to support a full roster of elemental characters and campaign levels down the line."
-                    data-features="Physics-based platformer movement with coyote time and wall sliding/jumping,Three-hit melee combo plus a dedicated air attack,Patrol and chase enemy AI with ledge and wall awareness,Ranged enemies with cooldown-based projectile attacks,Parallax scrolling backgrounds built from a desert and cave tileset,Elemental playable character art pipeline starting with a wind-themed hero">
+                    data-features="Physics-based platformer movement with coyote time and wall sliding/jumping,Three-hit melee combo plus a dedicated air attack,Patrol and chase enemy AI with ledge and wall awareness,Ranged enemies with cooldown-based projectile attacks,Parallax scrolling backgrounds built from a desert and cave tileset,Elemental playable character art pipeline starting with a wind-themed hero"
+                    data-skills="C#, Unity Engine, Cinemachine, Input System"
+                    data-filters="2D, PC">
                 See More
             </button>
         </article>
@@ -704,7 +731,10 @@
             <header class="modal-header">
                 <div class="modal-heading">
                     <span class="modal-category" id="modalCategory"></span>
-                    <h3 id="modalTitle"></h3>
+                    <div class="modal-title-row">
+                        <h3 id="modalTitle"></h3>
+                        <span class="modal-short" id="modalShort" hidden></span>
+                    </div>
                     <div class="modal-tags" id="modalTags"></div>
                 </div>
                 <div class="modal-actions">
@@ -738,14 +768,14 @@
                 </div>
 
                 <div class="modal-info">
-                    <section class="info-block">
-                        <h4><i class="ri-file-text-line" aria-hidden="true"></i>About the project</h4>
+                    <div class="info-block">
+                        <h4 class="info-title"><i class="ri-file-text-line" aria-hidden="true"></i>About this project</h4>
                         <p id="modalSummary"></p>
-                    </section>
-                    <section class="info-block">
-                        <h4><i class="ri-star-line" aria-hidden="true"></i>Key Features <span class="info-count" id="featureCount"></span></h4>
+                    </div>
+                    <div class="info-block">
+                        <h4 class="info-title"><i class="ri-star-line" aria-hidden="true"></i>Key features <span class="info-count" id="featureCount"></span></h4>
                         <ul id="modalFeatures"></ul>
-                    </section>
+                    </div>
                 </div>
             </div>
 
@@ -818,5 +848,7 @@
 
 <script src="JavaScript/script.js" defer></script>
 <script src="JavaScript/forge-showcase.js" defer></script>
+<script src="JavaScript/effects.js" defer></script>
+<script src="JavaScript/interactive.js" defer></script>
 </body>
 </html>

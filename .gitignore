@@ -24,3 +24,9 @@ cmake-build-*/
 
 # IntelliJ build output
 out/
+dashboard-server.py
+JavaScript/dashboard.js
+JavaScript/dashboard-sections.js
+dashboard.html
+CSS/dashboard.css
+Open Dashboard.bat

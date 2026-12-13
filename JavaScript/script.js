@@ -19,7 +19,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
    THEME
 ========================= */
 
-const THEME_COLORS = { dark: '#070d1a', light: '#f5f7fb' }
+const THEME_COLORS = { dark: '#070d1a', light: '#d9dfe8' }
 const systemLight = matchMedia('(prefers-color-scheme: light)')
 
 function getStoredTheme() {
@@ -225,7 +225,7 @@ if (canHover) {
 const forgeTabs = [...document.querySelectorAll('.forge-tabs [role="tab"]')]
 const forgeLayers = document.querySelectorAll('.forge-stack [data-tab]')
 
-function selectForgeTab(panelId, focus) {
+function selectForgeTab(panelId, focus, markLayer = true) {
     forgeTabs.forEach(tab => {
         const selected = tab.getAttribute('aria-controls') === panelId
         tab.setAttribute('aria-selected', selected)
@@ -233,7 +233,7 @@ function selectForgeTab(panelId, focus) {
         document.getElementById(tab.getAttribute('aria-controls')).hidden = !selected
         if (selected && focus) tab.focus()
     })
-    forgeLayers.forEach(layer => layer.classList.toggle('active', layer.dataset.tab === panelId))
+    forgeLayers.forEach(layer => layer.classList.toggle('active', markLayer && layer.dataset.tab === panelId))
 }
 
 forgeTabs.forEach((tab, i) => {
@@ -261,7 +261,8 @@ forgeLayers.forEach(layer => {
     })
 })
 
-if (forgeTabs.length) selectForgeTab(forgeTabs[0].getAttribute('aria-controls'))
+// The first tab opens, but no layer in the architecture diagram starts out selected
+if (forgeTabs.length) selectForgeTab(forgeTabs[0].getAttribute('aria-controls'), false, false)
 
 /* =========================
    FORGE GALLERY
@@ -495,6 +496,7 @@ const modal = document.getElementById('projectModal')
 const modalContent = modal.querySelector('.modal-content')
 const modalBody = modal.querySelector('.modal-body')
 const titleEl = document.getElementById('modalTitle')
+const shortEl = document.getElementById('modalShort')
 const categoryEl = document.getElementById('modalCategory')
 const tagsEl = document.getElementById('modalTags')
 const stage = document.getElementById('mediaStage')
@@ -527,6 +529,30 @@ let currentIndex = 0
 let currentProject = -1
 let lastTrigger = null
 let pushedHistory = false
+
+// Where the page was scrolled when the popup opened. Closing it goes back there, even when
+// the history step back lands on an old #section link the browser would otherwise jump to.
+let scrollBeforeOpen = null
+let heldY = null
+let restoreUntil = 0
+
+const holdScroll = () => {
+    if (heldY !== null && performance.now() < restoreUntil) window.scrollTo({ top: heldY, behavior: 'instant' })
+}
+
+function restoreScroll() {
+    if (scrollBeforeOpen === null) return
+    heldY = scrollBeforeOpen
+    scrollBeforeOpen = null
+    // The browser may jump to the #fragment a moment after the history step, so hold the spot briefly
+    restoreUntil = performance.now() + 700
+    holdScroll()
+    requestAnimationFrame(holdScroll)
+    setTimeout(holdScroll, 120)
+    setTimeout(holdScroll, 300)
+}
+
+window.addEventListener('hashchange', holdScroll)
 
 const cardTitleOf = btn => btn.closest('.project').querySelector('h4, h3').textContent.trim()
 
@@ -568,10 +594,20 @@ function openProject(index, { history: historyMode = 'push' } = {}) {
 
     const card = btn.closest('.project')
     const wasOpen = modal.classList.contains('active')
-    if (!wasOpen) lastTrigger = btn
+    if (!wasOpen) {
+        lastTrigger = btn
+        scrollBeforeOpen = window.scrollY
+    }
     currentProject = index
 
-    titleEl.textContent = btn.dataset.title
+    // The heading is the project's full name; a shorter popup title (like "VR SR") shows beside it as a badge
+    const fullTitle = cardTitleOf(btn)
+    const shortTitle = (btn.dataset.title || '').trim()
+    titleEl.textContent = fullTitle || shortTitle
+    if (shortEl) {
+        shortEl.textContent = shortTitle
+        shortEl.hidden = !shortTitle || shortTitle === fullTitle
+    }
     setCategory(card)
 
     tagsEl.innerHTML = ''
@@ -869,6 +905,7 @@ function closeModal({ fromHistory = false } = {}) {
         } catch {}
     }
     pushedHistory = false
+    restoreScroll()
 }
 
 fsClose.addEventListener('click', closeFullscreen)
@@ -929,6 +966,7 @@ function projectFromHash() {
 
 // Back / forward buttons open and close the popup
 window.addEventListener('popstate', () => {
+    holdScroll()
     const index = projectFromHash()
     if (index >= 0) {
         openProject(index, { history: 'none' })

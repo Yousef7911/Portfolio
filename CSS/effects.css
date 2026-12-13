@@ -1,0 +1,515 @@
+/* =========================================================
+   EFFECTS: motion and interactivity layered on style.css
+   Everything here is driven by JavaScript/effects.js. Without
+   JS, or with reduced motion, the page looks as it did before.
+========================================================= */
+
+/* =========================
+   AMBIENT BACKGROUND + SPARKS
+========================= */
+
+.ambient-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* Behind every section, above the body's gradient */
+.ambient-canvas {
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+}
+
+.ambient-canvas.ready {
+    opacity: 1;
+}
+
+/* =========================
+   HEADER: SLIDING NAV INDICATOR
+========================= */
+
+@media (min-width: 1025px) {
+    .navbar.has-indicator {
+        position: relative;
+    }
+
+    .navbar.has-indicator a {
+        position: relative;
+        z-index: 1;
+    }
+
+    .navbar.has-indicator a.active {
+        background: transparent;
+    }
+
+    .nav-indicator {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        border-radius: 99rem;
+        background: var(--tint);
+        border: 1px solid var(--tint-border);
+        opacity: 0;
+        pointer-events: none;
+        transition: transform 0.45s var(--ease), width 0.45s var(--ease), opacity 0.3s ease;
+    }
+
+    .nav-indicator.visible {
+        opacity: 1;
+    }
+}
+
+@media (max-width: 1024px) {
+    .nav-indicator {
+        display: none;
+    }
+}
+
+.logo span {
+    display: inline-block;
+    transition: transform 0.4s var(--ease);
+}
+
+.logo:hover span {
+    transform: translateY(-0.4rem) scale(1.3);
+}
+
+/* =========================
+   HERO
+========================= */
+
+/* Rotating role: a typewriter. The word is filled with a slowly drifting gradient
+   (instead of the outline sweep, which fell out of step as the words changed) */
+.home-role .role-wrap {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.home-role .text-animate.is-typed {
+    color: transparent;
+    -webkit-text-stroke: 0;
+    background-image: linear-gradient(90deg, var(--primary), var(--violet), var(--accent), var(--primary));
+    background-size: 300% 100%;
+    background-repeat: repeat;
+    background-position: 0 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: titleShimmer 8s linear infinite;
+}
+
+.home-role .role-caret {
+    display: inline-block;
+    width: 0.09em;
+    height: 1.05em;
+    margin-left: 0.1em;
+    vertical-align: -0.16em;
+    border-radius: 0.1em;
+    background: var(--primary);
+    box-shadow: 0 0 0.8rem var(--tint-border);
+    animation: caretBlink 1.05s steps(1, end) infinite;
+}
+
+.home-role .role-caret.typing {
+    animation: none;
+    opacity: 1;
+}
+
+@keyframes caretBlink {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0;
+    }
+}
+
+/* Keep the line's height steady if a long role wraps on a narrow phone */
+@media (max-width: 420px) {
+    .home-role {
+        min-height: 2.6em;
+    }
+}
+
+/* Hero picture: tilts toward the cursor on a wrapper so the float animation keeps running */
+.home {
+    position: relative;
+    /* The orbit rings and glow may reach past the screen edge; clip them so phones never scroll sideways
+       (clip, unlike hidden, doesn't make a scroll container) */
+    overflow-x: clip;
+}
+
+.home-img-tilt {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    transform: perspective(110rem) rotateX(calc(var(--ty, 0) * -10deg)) rotateY(calc(var(--tx, 0) * 12deg)) translate3d(calc(var(--tx, 0) * 1.2rem), calc(var(--ty, 0) * 1.2rem), 0);
+    will-change: transform;
+}
+
+.home-img::before {
+    transform: translate(calc(var(--tx, 0) * -3rem), calc(var(--ty, 0) * -3rem));
+}
+
+/* Orbiting rings behind the hero picture, each carrying a glowing moon */
+.hero-orbit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: -1;
+    width: min(100%, 50rem, 92vw);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    border-radius: 50%;
+    border: 1px dashed var(--tint-border);
+    pointer-events: none;
+    animation: orbit 18s linear infinite;
+}
+
+.hero-orbit.reverse {
+    width: min(76%, 38rem);
+    border-style: solid;
+    border-color: var(--border);
+    animation-duration: 26s;
+    animation-direction: reverse;
+}
+
+.hero-orbit::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 1.2rem;
+    height: 1.2rem;
+    border-radius: 50%;
+    background: var(--primary);
+    box-shadow: 0 0 1.6rem 0.4rem var(--tint-border);
+    transform: translate(-50%, -50%);
+}
+
+.hero-orbit.reverse::before {
+    width: 0.8rem;
+    height: 0.8rem;
+    background: var(--violet);
+}
+
+@keyframes orbit {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Scroll hint at the bottom of the hero */
+.scroll-cue {
+    position: absolute;
+    left: 50%;
+    bottom: 2.4rem;
+    width: 2.6rem;
+    height: 4.2rem;
+    border-radius: 99rem;
+    border: 2px solid var(--border-hover);
+    transform: translateX(-50%);
+    opacity: 0.8;
+    transition: opacity 0.4s ease;
+}
+
+.scroll-cue::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0.8rem;
+    width: 0.4rem;
+    height: 0.8rem;
+    border-radius: 99rem;
+    background: var(--primary);
+    transform: translateX(-50%);
+    animation: scrollCue 1.8s var(--ease) infinite;
+}
+
+.scroll-cue.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+@keyframes scrollCue {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, 0);
+    }
+    30% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, 1.4rem);
+    }
+}
+
+@media (max-height: 640px), (max-width: 1024px) {
+    .scroll-cue {
+        display: none;
+    }
+}
+
+/* =========================
+   SECTION TITLES
+========================= */
+
+/* The gradient part of every title drifts slowly through the palette */
+.fx-motion .section-title span {
+    background-image: linear-gradient(90deg, var(--primary), var(--violet), var(--accent), var(--primary));
+    background-size: 300% 100%;
+    animation: titleShimmer 10s linear infinite;
+}
+
+@keyframes titleShimmer {
+    to {
+        background-position: 300% 0;
+    }
+}
+
+/* The underline draws itself once the title scrolls in */
+.js .section-title.reveal::after {
+    width: 0;
+    transition: width 0.9s var(--ease) 0.35s;
+}
+
+.js .section-title.reveal.show::after {
+    width: 6rem;
+}
+
+/* =========================
+   BUTTONS: MAGNETIC PULL + RIPPLE
+========================= */
+
+.btn.magnetic,
+.icon-btn.magnetic {
+    transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, translate 0.45s var(--ease);
+}
+
+.contact-links a.magnetic,
+.footer-links a.magnetic {
+    transition: all 0.3s var(--ease), translate 0.45s var(--ease);
+}
+
+.btn {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* A sheen sweeps across solid buttons on hover */
+.btn:not(.btn-outline)::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.8s var(--ease);
+    pointer-events: none;
+}
+
+.btn:not(.btn-outline):hover::before {
+    transform: translateX(120%);
+}
+
+.ripple {
+    position: absolute;
+    z-index: -1;
+    width: 1rem;
+    height: 1rem;
+    margin: -0.5rem 0 0 -0.5rem;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.35;
+    pointer-events: none;
+    animation: ripple 0.7s var(--ease) forwards;
+}
+
+@keyframes ripple {
+    to {
+        transform: scale(var(--ripple-scale, 40));
+        opacity: 0;
+    }
+}
+
+/* =========================
+   CARDS: 3D TILT
+========================= */
+
+/* Once a card has revealed, its own hover lift (which .reveal.show used to cancel) comes back with a tilt */
+.js .tilt.reveal.show {
+    transition: opacity 0.8s var(--ease), transform 0.4s var(--ease), border-color 0.4s ease, box-shadow 0.4s ease;
+    transition-delay: var(--delay, 0s);
+}
+
+.js .tilt.reveal.show:hover {
+    transform: perspective(100rem) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, -0.5rem));
+}
+
+.js .project.tilt.reveal.show:hover {
+    --lift: -0.8rem;
+}
+
+/* A glowing gradient edge follows the cursor around the card */
+.tilt::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    padding: 1px;
+    background: radial-gradient(28rem circle at var(--mx, 50%) var(--my, 50%), var(--primary), var(--violet) 35%, transparent 70%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+}
+
+.tilt:hover::before {
+    opacity: 1;
+}
+
+.project.tilt,
+.skill-group.tilt {
+    position: relative;
+}
+
+/* =========================
+   SKILLS
+========================= */
+
+.js .skill-group.reveal:not(.show) .skill {
+    opacity: 0;
+}
+
+.fx-motion .skill-group.reveal.show .skill {
+    animation: chipIn 0.55s var(--ease) both; /* delay is set per chip from effects.js */
+}
+
+@keyframes chipIn {
+    from {
+        opacity: 0;
+        transform: translateY(1rem) scale(0.85);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.skill {
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, translate 0.3s var(--ease), box-shadow 0.3s ease;
+}
+
+.skill:hover {
+    translate: 0 -0.3rem;
+    box-shadow: 0 0.8rem 2rem var(--tint-border);
+}
+
+.skill-group h3 i {
+    transition: transform 0.5s var(--ease), background-color 0.3s ease, color 0.3s ease;
+}
+
+.skill-group:hover h3 i {
+    transform: rotate(-10deg) scale(1.12);
+    color: var(--on-primary);
+    background: var(--primary);
+}
+
+/* =========================
+   EXPERIENCE TIMELINE
+========================= */
+
+/* The line draws itself as the visitor scrolls through the timeline */
+.fx-motion #experience .timeline::before {
+    transform: scaleY(var(--line, 0));
+    transform-origin: top;
+}
+
+#experience .card::after {
+    transition: background-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s var(--ease);
+}
+
+.fx-motion #experience .card:first-child::after {
+    background: var(--bg);
+}
+
+.fx-motion #experience .card.lit::after {
+    background: var(--primary);
+    transform: scale(1.15);
+    animation: dotPulse 2.4s ease-out infinite;
+}
+
+@keyframes dotPulse {
+    0% {
+        box-shadow: 0 0 0 5px var(--tint), 0 0 0 5px var(--tint-border);
+    }
+    100% {
+        box-shadow: 0 0 0 5px var(--tint), 0 0 0 1.6rem transparent;
+    }
+}
+
+/* =========================
+   PROJECTS
+========================= */
+
+.category-title i {
+    transition: transform 0.5s var(--ease);
+}
+
+.project-category:hover .category-title i {
+    transform: rotate(-8deg) scale(1.08);
+}
+
+.project .tag {
+    transition: color 0.25s ease, background-color 0.25s ease;
+}
+
+.project:hover .tag {
+    color: var(--heading);
+    background: var(--tint-border);
+}
+
+/* =========================
+   CONTACT
+========================= */
+
+.contact input,
+.contact textarea {
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.3s var(--ease);
+}
+
+.contact input:focus,
+.contact textarea:focus {
+    transform: translateY(-0.2rem);
+}
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .ambient-canvas,
+    .hero-orbit,
+    .scroll-cue {
+        display: none;
+    }
+
+    .home-img-tilt,
+    .home-img::before {
+        transform: none;
+    }
+
+    .js .section-title.reveal::after {
+        width: 6rem;
+    }
+}
