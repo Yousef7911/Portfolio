@@ -908,14 +908,15 @@
             [/project/i, '#projects'],
             [/engine|skill/i, '#skills']
         ]
+        // data-target (set in the dashboard) names the section; an empty one links nowhere. Without it, the label decides.
         document.querySelectorAll('.about-stats li').forEach(li => {
             const label = li.querySelector('span')?.textContent || ''
-            const target = targets.find(([test]) => test.test(label))?.[1]
-            if (!target || !document.querySelector(target)) return
+            const target = li.hasAttribute('data-target') ? li.dataset.target : targets.find(([test]) => test.test(label))?.[1]
+            if (!target || !target.startsWith('#') || !document.querySelector(target)) return
             li.classList.add('stat-link')
             li.tabIndex = 0
             li.setAttribute('role', 'link')
-            li.setAttribute('aria-label', `${li.textContent.trim().replace(/\s+/g, ' ')}, go to ${target.slice(1)}`)
+            li.setAttribute('aria-label', `${li.querySelector('strong')?.textContent.trim() || ''} ${label.trim()}, go to ${target.slice(1)}`)
             const go = () => document.querySelector(target).scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' })
             li.addEventListener('click', go)
             li.addEventListener('keydown', e => {

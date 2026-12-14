@@ -246,56 +246,6 @@
    STORE LINKS
 ========================= */
 
-a.forge-card {
-    display: block;
-    color: inherit;
-}
-
-a.forge-card {
-    cursor: pointer;
-}
-
-/* The store icon in the corner of every system. On a system that is not out yet it is the only thing that shows Soon. */
-.store-mark {
-    position: absolute;
-    z-index: 2;
-    top: 1.3rem;
-    right: 1.3rem;
-    display: grid;
-    place-items: center;
-    width: 3.2rem;
-    height: 3.2rem;
-    border-radius: 0.9rem;
-    border: 1px solid transparent;
-    font-size: 1.6rem;
-    color: var(--muted);
-    opacity: 0.6;
-    transition: opacity 0.3s ease, color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
-}
-
-button.store-mark {
-    cursor: pointer;
-}
-
-.forge-card:hover .store-mark {
-    opacity: 1;
-}
-
-.store-mark:hover,
-.store-mark:focus-visible,
-a.forge-card:hover .store-mark {
-    opacity: 1;
-    color: var(--primary);
-    background: var(--tint);
-    border-color: var(--tint-border);
-}
-
-/* The icon stays sharp above the Soon overlay, so it is clear what showed it */
-.forge-card.is-soon > .store-mark {
-    filter: none;
-    opacity: 1;
-}
-
 /* A bridge chip with a store page: its name, then a small store icon. On one that is not out yet, the icon shows Soon. */
 .forge-chips a,
 .forge-chips span[data-store] {
@@ -2161,13 +2111,13 @@ button.ue-field:hover:not(:disabled) {
 .code-row mark {
     padding: 0 0.2rem;
     border-radius: 0.3rem;
-    background: rgba(56, 189, 248, 0.14);
-    color: #7dd3fc;
+    background: var(--code-mark-bg);
+    color: var(--code-mark);
 }
 
 .code-row code:last-of-type mark {
-    background: rgba(255, 138, 48, 0.16);
-    color: #ffb27a;
+    background: var(--code-mark-after-bg);
+    color: var(--code-mark-after);
 }
 
 @media (prefers-reduced-motion: reduce) {

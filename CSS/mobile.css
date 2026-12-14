@@ -1,0 +1,402 @@
+/* =========================================================
+   SMALL SCREENS
+   Loaded after the other stylesheets: the phone and small-tablet
+   layout of the menu, the FORGE section and a few cramped parts.
+========================================================= */
+
+/* =========================
+   MENU (tablets and phones)
+   A small glass dropdown under the menu button: one line per section with
+   its icon, and a highlight that glides to the row under your finger or
+   cursor and rests on the section you are reading. The social links sit
+   underneath. Tap outside, press Escape or swipe up to close it.
+========================= */
+
+/* Only the phone and tablet menu uses these */
+.nav-icon,
+.nav-extras,
+.nav-backdrop,
+.nav-glide {
+    display: none;
+}
+
+/* The menu button: two even lines that turn into a cross */
+.burger {
+    position: relative;
+    display: block;
+    width: 1.8rem;
+    height: 1.2rem;
+}
+
+.burger span {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: top 0.25s var(--ease), transform 0.3s var(--ease);
+}
+
+.burger span:nth-child(1) {
+    top: 0.15rem;
+}
+
+.burger span:nth-child(2) {
+    top: calc(100% - 0.15rem - 2px);
+}
+
+#menu-icon[aria-expanded="true"] {
+    color: var(--primary);
+    background: var(--tint);
+    border-color: var(--tint-border);
+}
+
+#menu-icon[aria-expanded="true"] .burger span:nth-child(1),
+#menu-icon[aria-expanded="true"] .burger span:nth-child(2) {
+    top: calc(50% - 1px);
+}
+
+#menu-icon[aria-expanded="true"] .burger span:nth-child(1) {
+    transform: rotate(45deg);
+}
+
+#menu-icon[aria-expanded="true"] .burger span:nth-child(2) {
+    transform: rotate(-45deg);
+}
+
+@media (max-width: 1024px) {
+    /* The page behind the open menu dims and softens */
+    .nav-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 99;
+        background: color-mix(in srgb, var(--bg) 35%, transparent);
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .menu-open .nav-backdrop {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    /* While it is open the header doesn't blur, so the menu can blur the page itself */
+    .menu-open .header,
+    .menu-open .header.scrolled {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+
+    body.menu-open {
+        overflow: hidden;
+    }
+
+    .navbar {
+        top: calc(100% + 0.6rem);
+        left: auto;
+        right: max(1.2rem, env(safe-area-inset-right));
+        width: min(24rem, calc(100% - 2.4rem));
+        height: auto;
+        max-height: calc(100dvh - var(--header-h) - 2.4rem);
+        gap: 0;
+        padding: 0.6rem;
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        border-radius: 1.8rem;
+        background: color-mix(in srgb, var(--menu-bg) 82%, transparent);
+        -webkit-backdrop-filter: blur(20px) saturate(1.5);
+        backdrop-filter: blur(20px) saturate(1.5);
+        border: 1px solid var(--glass-border, var(--border));
+        box-shadow: inset 0 1px 0 var(--glass-edge, rgba(255, 255, 255, 0.08)), var(--shadow);
+        transform-origin: calc(100% - 2rem) 0;
+        transform: translateY(-0.4rem) scale(0.96);
+        transition: opacity 0.2s ease, transform 0.3s var(--ease), visibility 0.2s ease;
+    }
+
+    .navbar.active {
+        transform: none;
+    }
+
+    /* The highlight that glides between rows */
+    .nav-glide {
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 0.6rem;
+        right: 0.6rem;
+        border-radius: 1.2rem;
+        background: var(--tint);
+        border: 1px solid var(--tint-border);
+        opacity: 0;
+        pointer-events: none;
+        transition: transform 0.3s var(--ease), height 0.3s var(--ease), opacity 0.2s ease;
+    }
+
+    .navbar > a {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        gap: 1.2rem;
+        flex-shrink: 0;
+        padding: 1rem 1.2rem;
+        font-size: 1.5rem;
+        font-weight: 500;
+        letter-spacing: 0;
+        color: var(--text);
+        border-radius: 1.2rem;
+        background: transparent;
+        opacity: 0;
+        transform: translateY(-0.3rem);
+        transition:
+            opacity 0.2s ease calc(var(--i, 0) * 0.02s),
+            transform 0.3s var(--ease) calc(var(--i, 0) * 0.02s),
+            color 0.2s ease;
+    }
+
+    .navbar.active > a {
+        opacity: 1;
+        transform: none;
+    }
+
+    .navbar:not(.active) > a {
+        transition-delay: 0s;
+    }
+
+    /* The desktop styles give links a pill and a tint; here the glide does that */
+    .navbar > a.active,
+    .navbar > a:hover,
+    .navbar > a:focus-visible {
+        color: var(--heading);
+        background: transparent;
+    }
+
+    .navbar > a:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: -2px;
+    }
+
+    .nav-icon {
+        display: block;
+        flex-shrink: 0;
+        width: 2rem;
+        font-size: 1.8rem;
+        line-height: 1;
+        text-align: center;
+        color: var(--muted);
+        transition: color 0.2s ease;
+    }
+
+    .navbar > a.active .nav-icon,
+    .navbar > a:hover .nav-icon {
+        color: var(--primary);
+    }
+
+    .nav-label {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    /* Social links under the sections */
+    .nav-extras {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        flex-shrink: 0;
+        margin: 0.4rem 0.6rem 0;
+        padding: 0.8rem 0 0.2rem;
+        border-top: 1px solid var(--border);
+        opacity: 0;
+        transition: opacity 0.2s ease 0.1s;
+    }
+
+    .navbar.active > .nav-extras {
+        opacity: 1;
+    }
+
+    .nav-socials {
+        display: flex;
+        gap: 0.6rem;
+    }
+
+    .navbar .nav-socials a {
+        display: grid;
+        place-items: center;
+        width: 3.4rem;
+        height: 3.4rem;
+        padding: 0;
+        border-radius: 1rem;
+        font-size: 1.7rem;
+        color: var(--muted);
+        background: transparent;
+        transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .navbar .nav-socials a:hover,
+    .navbar .nav-socials a:focus-visible {
+        color: var(--primary);
+        background: var(--tint);
+    }
+}
+
+@media (max-width: 1024px) and (prefers-reduced-motion: reduce) {
+    .navbar,
+    .navbar > a,
+    .nav-glide,
+    .burger span {
+        transform: none;
+        transition: opacity 0.15s ease, visibility 0.15s ease;
+    }
+}
+
+/* =========================
+   PHONES
+========================= */
+
+@media (max-width: 600px) {
+    /* "0 RPCs to write": one row each, number then words */
+    .forge-zero {
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+    }
+
+    .forge-zero li {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        align-items: baseline;
+        column-gap: 1.2rem;
+        row-gap: 0.2rem;
+        padding: 1.2rem 1.8rem;
+        text-align: left;
+    }
+
+    .forge-zero strong {
+        min-width: 2.4rem;
+        font-size: 3rem;
+    }
+
+    .forge-zero span {
+        font-size: 1.45rem;
+        color: var(--text);
+    }
+
+    .forge-zero small {
+        flex-basis: 100%;
+        margin-top: 0;
+    }
+
+    /* Code window: the title and the switch each get a line, and every row stacks its label over the code */
+    .code-window-bar {
+        flex-wrap: wrap;
+        row-gap: 1.2rem;
+        padding: 1.2rem 1.4rem;
+    }
+
+    .code-window-bar em,
+    .code-window.is-live .code-window-bar em {
+        flex: 1 1 0;
+        min-width: 0;
+        margin-left: 0.6rem;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+
+    .code-switch {
+        flex: 1 1 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        margin-left: 0;
+    }
+
+    .code-switch button {
+        padding: 0.8rem 1rem;
+        font-size: 1.3rem;
+        white-space: nowrap;
+    }
+
+    .code-row,
+    .code-window.is-live .code-row {
+        grid-template-columns: 1fr;
+        row-gap: 0.6rem;
+        padding: 1.3rem 1.6rem;
+    }
+
+    .code-window.is-live .code-row code {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .code-label {
+        font-size: 1.1rem;
+    }
+
+    .code-row code {
+        font-size: 1.3rem;
+        line-height: 1.55;
+    }
+
+    /* Durations on the timeline cards stay readable */
+    .card .duration {
+        font-size: 1.2rem;
+    }
+}
+
+/* =========================
+   VERY SMALL PHONES (around 360px and below)
+========================= */
+
+@media (max-width: 420px) {
+    /* The architecture labels lose a little padding so names like "Live Services" fit */
+    .is-narrow .stack-project,
+    .is-narrow .stack-layer {
+        padding: 0.7rem 0.8rem;
+    }
+
+    .is-narrow .stack-project,
+    .is-narrow .layer-name {
+        font-size: 1.22rem;
+    }
+
+    .home-actions {
+        gap: 1rem;
+    }
+
+    .home-actions .btn {
+        padding-left: 1.8rem;
+        padding-right: 1.8rem;
+    }
+
+    .forge-intro .eyebrow {
+        line-height: 1.5;
+    }
+
+    .modal-footer .project-step small {
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 360px) {
+    html {
+        font-size: 52%;
+    }
+
+    .home-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .home-actions .btn {
+        justify-content: center;
+    }
+}

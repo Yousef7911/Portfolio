@@ -5,11 +5,22 @@ document.documentElement.classList.add('js')
 document.querySelectorAll('.project[data-archived]').forEach(project => project.remove())
 
 const root = document.documentElement
+
+// Site-wide switches and settings edited in the dashboard (Effects & Behaviour). Anything missing is on.
+const SITE = (() => {
+    try {
+        return JSON.parse(document.getElementById('site-settings')?.textContent || '{}') || {}
+    } catch {
+        return {}
+    }
+})()
+window.siteSettings = SITE
+const siteOn = name => SITE[name] !== false
+if (!siteOn('progressBar')) root.classList.add('no-progress-bar')
 const header = document.querySelector('.header')
 const menuBtn = document.querySelector('#menu-icon')
-const menuIcon = menuBtn.querySelector('i')
 const navbar = document.querySelector('.navbar')
-const navLinks = document.querySelectorAll('.navbar a')
+const navLinks = document.querySelectorAll('.navbar > a')
 const themeToggle = document.querySelector('#theme-toggle')
 const backToTop = document.querySelector('#backToTop')
 const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches
@@ -19,7 +30,6 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
    THEME
 ========================= */
 
-const THEME_COLORS = { dark: '#070d1a', light: '#d9dfe8' }
 const systemLight = matchMedia('(prefers-color-scheme: light)')
 
 function getStoredTheme() {
@@ -38,12 +48,15 @@ function applyTheme(theme, animate) {
 
     root.dataset.theme = theme
     themeToggle.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`)
+    // The browser bar takes the page background of the theme (it can be changed in the dashboard)
+    const background = getComputedStyle(root).getPropertyValue('--bg').trim() || (theme === 'dark' ? '#070d1a' : '#d9dfe8')
     document.querySelectorAll('meta[name="theme-color"]').forEach(meta => {
-        meta.content = THEME_COLORS[theme]
+        meta.content = background
     })
 }
 
 applyTheme(root.dataset.theme || (systemLight.matches ? 'light' : 'dark'), false)
+if (!siteOn('themeToggle')) themeToggle.hidden = true
 
 themeToggle.addEventListener('click', () => {
     const next = root.dataset.theme === 'dark' ? 'light' : 'dark'
@@ -53,24 +66,102 @@ themeToggle.addEventListener('click', () => {
     } catch {}
 })
 
-// Follow the OS setting until the visitor picks a theme themselves
+// Follow the OS setting until the visitor picks a theme themselves (unless a default theme is set)
 systemLight.addEventListener('change', e => {
-    if (!getStoredTheme()) applyTheme(e.matches ? 'light' : 'dark', true)
+    if (!getStoredTheme() && !['dark', 'light'].includes(SITE.defaultTheme)) applyTheme(e.matches ? 'light' : 'dark', true)
 })
 
 /* =========================
    MOBILE MENU
 ========================= */
 
+// On phones and tablets the menu is a small dropdown (CSS/mobile.css). Each link gets an icon (data-icon, set in
+// the dashboard), and the social links sit under the links unless data-socials="off".
+const NAV_ICONS = {
+    '#home': 'ri-home-5-line', '#about': 'ri-user-3-line', '#experience': 'ri-briefcase-4-line', '#education': 'ri-graduation-cap-line',
+    '#certifications': 'ri-award-line', '#skills': 'ri-tools-line', '#forge': 'ri-hammer-line', '#projects': 'ri-folder-5-line', '#contact': 'ri-mail-send-line'
+}
+
+navLinks.forEach((link, i) => {
+    const label = document.createElement('span')
+    label.className = 'nav-label'
+    label.append(...link.childNodes)
+    const icon = document.createElement('i')
+    icon.className = `nav-icon ${link.dataset.icon || NAV_ICONS[link.getAttribute('href')] || 'ri-arrow-right-up-line'}`
+    icon.setAttribute('aria-hidden', 'true')
+    link.append(icon, label)
+    link.style.setProperty('--i', i)
+})
+
+const navExtras = document.createElement('div')
+navExtras.className = 'nav-extras'
+if (navbar.dataset.socials !== 'off') {
+    const socials = document.createElement('div')
+    socials.className = 'nav-socials'
+    document.querySelectorAll('.home .contact-links a').forEach(a => socials.append(a.cloneNode(true)))
+    if (socials.children.length) navExtras.append(socials)
+}
+if (navExtras.children.length) navbar.append(navExtras)
+
+// A highlight glides to the row under the finger or cursor, and rests on the section being read
+const navGlide = document.createElement('span')
+navGlide.className = 'nav-glide'
+navGlide.setAttribute('aria-hidden', 'true')
+navbar.prepend(navGlide)
+
+function glideTo(link) {
+    if (!link || !link.offsetHeight) {
+        navGlide.style.opacity = '0'
+        return
+    }
+    navGlide.style.opacity = '1'
+    navGlide.style.height = `${link.offsetHeight}px`
+    navGlide.style.transform = `translateY(${link.offsetTop}px)`
+}
+
+const currentNavLink = () => [...navLinks].find(link => link.classList.contains('active'))
+navLinks.forEach(link => {
+    link.addEventListener('pointerenter', () => glideTo(link))
+    link.addEventListener('pointerdown', () => glideTo(link))
+    link.addEventListener('focus', () => glideTo(link))
+})
+navbar.addEventListener('pointerleave', () => glideTo(currentNavLink()))
+
+// A blurred layer behind the open panel; a tap on it closes the menu (it is outside the header)
+const navBackdrop = document.createElement('div')
+navBackdrop.className = 'nav-backdrop'
+navBackdrop.setAttribute('aria-hidden', 'true')
+header.after(navBackdrop)
+
 function setMenu(open) {
     navbar.classList.toggle('active', open)
-    menuIcon.className = open ? 'ri-close-line' : 'ri-menu-4-fill'
+    document.body.classList.toggle('menu-open', open)
+    if (open) {
+        // Start on the current section without sliding in from the top
+        navGlide.style.transition = 'none'
+        glideTo(currentNavLink())
+        navGlide.offsetWidth
+        navGlide.style.transition = ''
+    }
     menuBtn.setAttribute('aria-expanded', open)
     menuBtn.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation')
 }
 
 menuBtn.addEventListener('click', () => setMenu(!navbar.classList.contains('active')))
 navLinks.forEach(link => link.addEventListener('click', () => setMenu(false)))
+// A tap on the open menu's empty space closes it
+navbar.addEventListener('click', e => { if (e.target === navbar) setMenu(false) })
+
+// Swiping up on the menu closes it
+let swipeStart = null
+navbar.addEventListener('touchstart', e => { swipeStart = navbar.scrollTop <= 0 ? e.touches[0].clientY : null }, { passive: true })
+navbar.addEventListener('touchend', e => {
+    if (swipeStart !== null && swipeStart - e.changedTouches[0].clientY > 70) setMenu(false)
+    swipeStart = null
+}, { passive: true })
+
+// Growing to the desktop layout closes it
+matchMedia('(min-width: 1025px)').addEventListener('change', e => { if (e.matches) setMenu(false) })
 
 document.addEventListener('click', e => {
     if (!header.contains(e.target)) setMenu(false)
@@ -96,8 +187,8 @@ function onScroll() {
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight
 
     header.classList.toggle('scrolled', scrollY > 20)
-    header.style.setProperty('--progress', maxScroll > 0 ? Math.min(scrollY / maxScroll, 1) : 0)
-    backToTop.classList.toggle('visible', scrollY > window.innerHeight * 0.8)
+    document.documentElement.style.setProperty('--progress',maxScroll > 0 ? Math.min(scrollY / maxScroll, 1) : 0)
+    backToTop.classList.toggle('visible', siteOn('backToTop') && scrollY > window.innerHeight * 0.8)
 
     const probe = scrollY + window.innerHeight * 0.35
     let current = sections[0]
@@ -136,7 +227,8 @@ backToTop.addEventListener('click', () => {
    SCROLL REVEAL
 ========================= */
 
-const revealTargets = document.querySelectorAll(
+// Scroll reveal can be switched off in the dashboard: everything then shows straight away
+const revealTargets = !siteOn('reveal') ? [] : document.querySelectorAll(
     '.home-content, .home-img, .section-title, .section-subtitle, .about-img, .about-content, .card, .skill-group, .forge-intro, .forge-stack, .forge-stats li, .forge-heading, .forge-lead, .forge-tabs, .forge-zero li, .code-window, .category-title, .project, .contact form'
 )
 
@@ -163,6 +255,17 @@ revealTargets.forEach(el => revealObserver.observe(el))
    STAT COUNTERS
 ========================= */
 
+// A stat with data-since="2021-02" counts the whole years since that month, so it goes up by itself on the anniversary
+document.querySelectorAll('[data-since]').forEach(el => {
+    const [year, month] = el.dataset.since.split('-').map(Number)
+    if (!year || !month) return
+    const now = new Date()
+    const months = (now.getFullYear() - year) * 12 + (now.getMonth() + 1 - month)
+    const years = Math.max(0, Math.floor(months / 12))
+    el.dataset.count = years
+    el.textContent = years + (el.dataset.suffix || '')
+})
+
 // Featured projects stat always matches the number of project cards on the page
 const projectCount = document.getElementById('projectCount')
 if (projectCount) {
@@ -186,7 +289,7 @@ function countUp(el) {
     requestAnimationFrame(frame)
 }
 
-if (!reduceMotion) {
+if (!reduceMotion && siteOn('counters')) {
     const statObserver = new IntersectionObserver(entries => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
@@ -265,174 +368,6 @@ forgeLayers.forEach(layer => {
 if (forgeTabs.length) selectForgeTab(forgeTabs[0].getAttribute('aria-controls'), false, false)
 
 /* =========================
-   FORGE GALLERY
-========================= */
-
-// The markup is a plain list of figures; this turns it into a main image with a thumbnail strip
-const forgeShots = document.querySelector('.forge-shots')
-
-if (forgeShots && forgeShots.querySelector('figure')) {
-    const shots = [...forgeShots.querySelectorAll('figure')].map(figure => {
-        const img = figure.querySelector('img')
-        const strong = figure.querySelector('figcaption strong')
-        const caption = figure.querySelector('figcaption')
-        const title = strong ? strong.textContent.trim() : ''
-        return {
-            src: img.getAttribute('src'),
-            alt: img.alt,
-            title,
-            text: caption ? caption.textContent.trim().slice(title.length).trim() : ''
-        }
-    })
-    let current = 0
-
-    const iconButton = (className, icon, label) => {
-        const button = document.createElement('button')
-        button.type = 'button'
-        button.className = `shot-arrow ${className}`
-        button.setAttribute('aria-label', label)
-        button.innerHTML = `<i class="${icon}" aria-hidden="true"></i>`
-        return button
-    }
-
-    const setCaption = (el, shot) => {
-        el.replaceChildren()
-        if (shot.title) {
-            const strong = document.createElement('strong')
-            strong.textContent = shot.title
-            el.append(strong)
-        }
-        el.append(shot.text)
-    }
-
-    // Main image, arrows, caption and counter
-    const stage = document.createElement('div')
-    stage.className = 'shot-stage'
-    const main = document.createElement('button')
-    main.type = 'button'
-    main.className = 'shot-main'
-    main.setAttribute('aria-label', 'Open the image full size')
-    const mainImg = document.createElement('img')
-    mainImg.width = 1920
-    mainImg.height = 1080
-    mainImg.loading = 'lazy'
-    mainImg.decoding = 'async'
-    const unfade = () => mainImg.classList.remove('is-swapping')
-    mainImg.addEventListener('load', unfade)
-    mainImg.addEventListener('error', unfade)
-    main.append(mainImg)
-    const prev = iconButton('prev', 'ri-arrow-left-s-line', 'Previous image')
-    const next = iconButton('next', 'ri-arrow-right-s-line', 'Next image')
-    stage.append(main, prev, next)
-
-    const bar = document.createElement('div')
-    bar.className = 'shot-bar'
-    const caption = document.createElement('p')
-    caption.className = 'shot-caption'
-    caption.setAttribute('aria-live', 'polite')
-    const count = document.createElement('span')
-    count.className = 'shot-count'
-    bar.append(caption, count)
-    forgeShots.before(stage, bar)
-
-    // Each figure becomes a thumbnail button
-    forgeShots.classList.add('is-thumbs')
-    forgeShots.setAttribute('aria-label', 'FORGE images')
-    const thumbs = [...forgeShots.querySelectorAll('figure')].map((figure, i) => {
-        const img = figure.querySelector('img')
-        const button = document.createElement('button')
-        button.type = 'button'
-        button.className = 'shot-thumb'
-        button.setAttribute('aria-label', `Show image ${i + 1}: ${shots[i].title || shots[i].alt}`)
-        img.alt = ''
-        const label = document.createElement('span')
-        label.textContent = shots[i].title
-        button.append(img, label)
-        figure.replaceWith(button)
-        button.addEventListener('click', () => show(i))
-        return button
-    })
-
-    // Full-size view
-    const lightbox = document.createElement('dialog')
-    lightbox.className = 'shot-lightbox'
-    lightbox.setAttribute('aria-label', 'FORGE image')
-    const lbImg = document.createElement('img')
-    const lbCaption = document.createElement('p')
-    const lbClose = iconButton('shot-close', 'ri-close-line', 'Close')
-    const lbPrev = iconButton('prev', 'ri-arrow-left-s-line', 'Previous image')
-    const lbNext = iconButton('next', 'ri-arrow-right-s-line', 'Next image')
-    lightbox.append(lbImg, lbCaption, lbClose, lbPrev, lbNext)
-    document.body.append(lightbox)
-
-    function fillLightbox() {
-        lbImg.src = shots[current].src
-        lbImg.alt = shots[current].alt
-        setCaption(lbCaption, shots[current])
-    }
-
-    function show(index) {
-        current = (index + shots.length) % shots.length
-        const shot = shots[current]
-        if (mainImg.getAttribute('src') !== shot.src) {
-            if (mainImg.getAttribute('src')) mainImg.classList.add('is-swapping')
-            mainImg.src = shot.src
-        }
-        mainImg.alt = shot.alt
-        setCaption(caption, shot)
-        count.textContent = `${current + 1} / ${shots.length}`
-        thumbs.forEach((thumb, i) => thumb.setAttribute('aria-current', String(i === current)))
-        if (lightbox.open) fillLightbox()
-    }
-
-    prev.addEventListener('click', () => show(current - 1))
-    next.addEventListener('click', () => show(current + 1))
-    lbPrev.addEventListener('click', () => show(current - 1))
-    lbNext.addEventListener('click', () => show(current + 1))
-
-    main.addEventListener('click', () => {
-        fillLightbox()
-        lightbox.showModal()
-        document.documentElement.style.overflow = 'hidden'
-    })
-    lbClose.addEventListener('click', () => lightbox.close())
-    // Escape fires "cancel", and some browsers skip "close" after it, so close explicitly
-    lightbox.addEventListener('cancel', e => {
-        e.preventDefault()
-        lightbox.close()
-    })
-    lightbox.addEventListener('close', () => {
-        document.documentElement.style.overflow = ''
-        main.focus()
-    })
-    // A click outside the image lands on the dialog itself
-    lightbox.addEventListener('click', e => {
-        if (e.target === lightbox) lightbox.close()
-    })
-
-    const arrowKeys = e => {
-        if (e.key === 'ArrowLeft') show(current - 1)
-        else if (e.key === 'ArrowRight') show(current + 1)
-        else return
-        e.preventDefault()
-    }
-    stage.addEventListener('keydown', arrowKeys)
-    lightbox.addEventListener('keydown', arrowKeys)
-
-    // Swipe on touch screens
-    let touchX = null
-    stage.addEventListener('touchstart', e => { touchX = e.touches[0].clientX }, { passive: true })
-    stage.addEventListener('touchend', e => {
-        if (touchX === null) return
-        const dx = e.changedTouches[0].clientX - touchX
-        touchX = null
-        if (Math.abs(dx) > 40) show(current + (dx < 0 ? 1 : -1))
-    })
-
-    show(0)
-}
-
-/* =========================
    PROJECT TAGS
 ========================= */
 
@@ -451,7 +386,18 @@ document.querySelectorAll('.project p').forEach(p => {
    PROJECT CATEGORIES (SHOW MORE / LESS)
 ========================= */
 
-const MAX_VISIBLE_PROJECTS = 3
+// How many cards each category shows before "See More", and the button's words (edited with the projects title)
+const projectSettings = document.querySelector('.project-filters')?.dataset || {}
+const visibleSetting = parseInt(projectSettings.visible, 10)
+const MAX_VISIBLE_PROJECTS = Number.isFinite(visibleSetting) && visibleSetting >= 0 ? visibleSetting : 3
+const MORE_LABEL = projectSettings.more || 'See More'
+const LESS_LABEL = projectSettings.less || 'Show Less'
+
+function escapeText(value) {
+    const span = document.createElement('span')
+    span.textContent = value
+    return span.innerHTML
+}
 
 document.querySelectorAll('.project-category').forEach(category => {
     const projects = [...category.querySelectorAll('.project')]
@@ -467,8 +413,8 @@ document.querySelectorAll('.project-category').forEach(category => {
     function render() {
         extras.forEach(project => project.classList.toggle('is-collapsed', !expanded))
         toggle.innerHTML = expanded
-            ? `Show Less <i class="ri-arrow-up-s-line" aria-hidden="true"></i>`
-            : `See More (${extras.length}) <i class="ri-arrow-down-s-line" aria-hidden="true"></i>`
+            ? `${escapeText(LESS_LABEL)} <i class="ri-arrow-up-s-line" aria-hidden="true"></i>`
+            : `${escapeText(MORE_LABEL)} (${extras.length}) <i class="ri-arrow-down-s-line" aria-hidden="true"></i>`
         toggle.setAttribute('aria-expanded', expanded)
     }
 
@@ -992,7 +938,7 @@ form.addEventListener('submit', async e => {
     const submitBtn = form.querySelector('button[type="submit"]')
     submitBtn.disabled = true
     formStatus.className = 'form-status'
-    formStatus.textContent = 'Sending...'
+    formStatus.textContent = form.dataset.sending || 'Sending...'
 
     try {
         const res = await fetch(form.action, {
@@ -1005,10 +951,10 @@ form.addEventListener('submit', async e => {
 
         form.reset()
         formStatus.classList.add('success')
-        formStatus.textContent = "Thanks! Your message has been sent. I'll get back to you soon."
+        formStatus.textContent = form.dataset.success || "Thanks! Your message has been sent. I'll get back to you soon."
     } catch {
         formStatus.classList.add('error')
-        formStatus.textContent = 'Something went wrong. Please try again or reach me on LinkedIn.'
+        formStatus.textContent = form.dataset.error || 'Something went wrong. Please try again or reach me on LinkedIn.'
     } finally {
         submitBtn.disabled = false
     }

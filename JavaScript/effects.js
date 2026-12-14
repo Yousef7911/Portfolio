@@ -10,6 +10,9 @@
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
     const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches
     const motion = !reduceMotion
+    // Switches from the dashboard (Effects & Behaviour), read by script.js. Anything missing is on.
+    const settings = window.siteSettings || {}
+    const on = name => settings[name] !== false
 
     if (motion) root.classList.add('fx-motion')
 
@@ -30,16 +33,26 @@
     // Theme colors as RGB triplets, re-read whenever the theme switches
     let palette
 
+    // Any CSS colour (hex, rgb(), hsl(), a name) as [r, g, b], through the browser's own colour parser
+    const probe = document.createElement('canvas').getContext('2d')
     function readRgb(name, fallback) {
-        const hex = getComputedStyle(root).getPropertyValue(name).trim().replace('#', '')
-        return /^[0-9a-f]{6}$/i.test(hex) ? [0, 2, 4].map(i => parseInt(hex.slice(i, i + 2), 16)) : fallback
+        const value = getComputedStyle(root).getPropertyValue(name).trim()
+        if (!value) return fallback
+        probe.fillStyle = '#010203'
+        probe.fillStyle = value
+        const parsed = probe.fillStyle
+        if (parsed === '#010203' && value.toLowerCase() !== '#010203') return fallback
+        if (parsed.startsWith('#')) return [1, 3, 5].map(i => parseInt(parsed.slice(i, i + 2), 16))
+        const parts = parsed.match(/[\d.]+/g)
+        return parts ? parts.slice(0, 3).map(Number) : fallback
     }
 
+    // The particles have their own theme colours (Theme & Colours in the dashboard)
     function readPalette() {
         palette = {
-            primary: readRgb('--primary', [56, 189, 248]),
-            violet: readRgb('--violet', [129, 140, 248]),
-            accent: readRgb('--accent', [34, 211, 238]),
+            primary: readRgb('--particle', readRgb('--primary', [56, 189, 248])),
+            violet: readRgb('--particle-alt', readRgb('--violet', [129, 140, 248])),
+            accent: readRgb('--particle-link', readRgb('--accent', [34, 211, 238])),
             light: root.dataset.theme === 'light'
         }
     }
@@ -111,7 +124,8 @@
             canvas.height = Math.round(h * dpr)
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
 
-            const target = Math.round(clamp(w * h / 15000, 26, w <= 768 ? 42 : 95))
+            const amount = clamp(Number(settings.particleAmount ?? 100) / 100, 0, 3)
+            const target = Math.round(clamp(w * h / 15000, 26, w <= 768 ? 42 : 95) * amount)
             while (nodes.length < target) nodes.push(makeNode())
             nodes.length = target
         }
@@ -130,7 +144,7 @@
             const near = pointer.inside
 
             // A small, soft light that follows the cursor
-            if (near) {
+            if (near && on('cursorGlow')) {
                 const R = 120
                 const glow = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, R)
                 glow.addColorStop(0, rgba(palette.primary, palette.light ? 0.06 : 0.08))
@@ -241,8 +255,19 @@
         const el = document.querySelector('.home-role .text-animate')
         if (!el) return
 
+        // The roles and timings come from the markup (Home & Profile in the dashboard): data-roles lists
+        // the roles separated by |, data-hold / data-type / data-erase / data-pause are milliseconds
         const first = el.textContent.trim()
-        const roles = [...new Set([first, 'VR Developer', 'Unity Developer', 'Multiplayer Programmer', 'Gameplay Programmer'])]
+        const listed = (el.dataset.roles || '').split('|').map(role => role.trim()).filter(Boolean)
+        const roles = [...new Set([first, ...listed].filter(Boolean))]
+        const ms = (name, fallback) => {
+            const value = Number(el.dataset[name])
+            return el.dataset[name] !== undefined && Number.isFinite(value) && value >= 0 ? value : fallback
+        }
+        const HOLD = ms('hold', 2600)
+        const TYPE = ms('type', 90)
+        const ERASE = ms('erase', 38)
+        const PAUSE = ms('pause', 420)
 
         // The word and its caret share a no-wrap box, so the caret can never drop to a line of its own
         const wrap = document.createElement('span')
@@ -274,7 +299,7 @@
         async function loop() {
             let index = 0
             for (;;) {
-                await wait(2600)
+                await wait(HOLD)
                 await idle()
 
                 caret.classList.add('typing')
@@ -282,23 +307,25 @@
                 while (text.length) {
                     text = text.slice(0, -1)
                     el.textContent = text
-                    await wait(38)
+                    await wait(ERASE)
                 }
                 caret.classList.remove('typing')
-                await wait(420)
+                await wait(PAUSE)
 
                 index = (index + 1) % roles.length
                 const next = roles[index]
                 caret.classList.add('typing')
                 for (let i = 1; i <= next.length; i++) {
                     el.textContent = next.slice(0, i)
-                    await wait(55 + Math.random() * 70)
+                    // A little uneven, like real typing: 60% to 140% of the set speed
+                    await wait(TYPE * (0.6 + Math.random() * 0.8))
                 }
                 caret.classList.remove('typing')
             }
         }
 
-        loop()
+        // A single role keeps its look and caret but has nothing to cycle through
+        if (roles.length > 1) loop()
     }
 
     function heroPicture() {
@@ -319,7 +346,7 @@
             box.append(orbit)
         })
 
-        if (!motion || !finePointer) return
+        if (!motion || !finePointer || !on('heroMotion')) return
 
         let targetX = 0
         let targetY = 0
@@ -364,7 +391,7 @@
     function navIndicator() {
         const nav = document.querySelector('.navbar')
         if (!nav) return
-        const links = [...nav.querySelectorAll('a')]
+        const links = [...nav.querySelectorAll(':scope > a')]
         if (!links.length) return
 
         const indicator = document.createElement('span')
@@ -506,19 +533,19 @@
     ========================= */
 
     heroPicture()
-    navIndicator()
+    if (on('navIndicator')) navIndicator()
     revealExtras()
 
     if (motion) {
-        ambientField()
+        if (on('particles')) ambientField()
         rotateRole()
-        scrollCue()
-        timeline()
-        ripples()
+        if (on('scrollCue')) scrollCue()
+        if (on('timeline')) timeline()
+        if (on('ripples')) ripples()
 
         if (finePointer) {
-            magnetic()
-            tilt()
+            if (on('magnetic')) magnetic()
+            if (on('tilt')) tilt()
         }
     }
 })()

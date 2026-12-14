@@ -16,15 +16,20 @@
     <meta property="og:image" content="https://yousef-ismail-portfolio.vercel.app/Media/Main/home.png">
     <meta property="og:url" content="https://yousef-ismail-portfolio.vercel.app/">
     <meta name="twitter:card" content="summary_large_image">
-    <!-- /dashboard:site -->
     <link rel="icon" type="image/png" href="Media/Main/icon.png">
+    <!-- /dashboard:site -->
+    <!-- dashboard:settings -->
+    <script type="application/json" id="site-settings">{"defaultTheme":"system","themeToggle":true,"particles":true,"particleAmount":100,"cursorGlow":true,"ripples":true,"magnetic":true,"tilt":true,"heroMotion":true,"scrollCue":true,"timeline":true,"navIndicator":true,"progressBar":true,"backToTop":true,"reveal":true,"counters":true}</script>
+    <!-- /dashboard:settings -->
     <script>
-        // Apply the saved or system theme before first paint to avoid a flash
+        // Apply the saved theme (or the default one, or the system's) before first paint to avoid a flash
         (function () {
             let theme
+            let fallback = 'system'
             try { theme = localStorage.getItem('theme') } catch (e) {}
+            try { fallback = JSON.parse(document.getElementById('site-settings').textContent).defaultTheme || 'system' } catch (e) {}
             if (theme !== 'light' && theme !== 'dark') {
-                theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+                theme = fallback === 'light' || fallback === 'dark' ? fallback : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
             }
             document.documentElement.dataset.theme = theme
         })()
@@ -37,28 +42,34 @@
     <link rel="stylesheet" href="CSS/forge-showcase.css">
     <link rel="stylesheet" href="CSS/effects.css">
     <link rel="stylesheet" href="CSS/interactive.css">
+    <link rel="stylesheet" href="CSS/mobile.css">
+    <!-- dashboard:theme -->
+    <style id="site-theme"></style>
+    <!-- /dashboard:theme -->
 </head>
 <body>
 <a href="#main" class="skip-link">Skip to content</a>
 
 <header class="header">
+    <!-- dashboard:header -->
     <a href="#home" class="logo">Portfolio<span>.</span></a>
-    <nav class="navbar" id="navbar" aria-label="Main navigation">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#skills">Skills</a>
-        <a href="#forge">FORGE</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
+    <nav class="navbar" id="navbar" aria-label="Main navigation" data-socials="on">
+        <a href="#home" data-icon="ri-home-5-line">Home</a>
+        <a href="#about" data-icon="ri-user-3-line">About</a>
+        <a href="#experience" data-icon="ri-briefcase-4-line">Experience</a>
+        <a href="#skills" data-icon="ri-tools-line">Skills</a>
+        <a href="#forge" data-icon="ri-hammer-line">FORGE</a>
+        <a href="#projects" data-icon="ri-folder-5-line">Projects</a>
+        <a href="#contact" data-icon="ri-mail-send-line">Contact</a>
     </nav>
+    <!-- /dashboard:header -->
     <div class="header-actions">
         <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to light theme">
             <i class="ri-sun-line icon-sun" aria-hidden="true"></i>
             <i class="ri-moon-line icon-moon" aria-hidden="true"></i>
         </button>
         <button type="button" class="icon-btn" id="menu-icon" aria-label="Open navigation" aria-controls="navbar" aria-expanded="false">
-            <i class="ri-menu-4-fill" aria-hidden="true"></i>
+            <span class="burger" aria-hidden="true"><span></span><span></span></span>
         </button>
     </div>
 </header>
@@ -69,7 +80,7 @@
     <div class="home-content">
         <p class="eyebrow">Hello My Name is</p>
         <h1>Yousef Ismail</h1>
-        <h2 class="home-role">I'm a <span class="text-animate">Game Developer</span></h2>
+        <h2 class="home-role">I'm a <span class="text-animate" data-roles="Game Developer|XR Developer|Unity Developer|Unreal Developer" data-hold="2600" data-type="90" data-erase="38" data-pause="420">Game Developer</span></h2>
         <p class="home-text">
             <span>With 5+ years of hands-on Unity and C# experience, currently building production VR, digital twin, and multiplayer projects for Meta Quest, PC, and mobile at Genesis Creations S.A.E.</span>
             <span>Creator of FORGE, a reusable Unity framework of 34 core systems with full Netcode for GameObjects multiplayer and Unity Gaming Services layers. Ships for Meta Quest, PC, and mobile, from multiplayer classrooms and digital twins to games.</span>
@@ -111,9 +122,9 @@
             Writes clean, event-driven, performance-conscious code and owns features end to end, from technical design to polished release.
         </p>
         <ul class="about-stats">
-            <li><strong data-count="5" data-suffix="+">5+</strong><span>Years Experience</span></li>
-            <li><strong data-count="12" id="projectCount">12</strong><span>Featured Projects</span></li>
-            <li><strong data-count="2">2</strong><span>Game Engines</span></li>
+            <li data-target="#experience"><strong data-count="5" data-suffix="+" data-since="2021-08">5+</strong><span>Years Experience</span></li>
+            <li data-target="#projects"><strong data-count="10" id="projectCount">10</strong><span>Featured Projects</span></li>
+            <li data-target="#skills"><strong data-count="2">2</strong><span>Game Engines</span></li>
         </ul>
     </div>
     <!-- /dashboard:about -->
@@ -510,10 +521,12 @@
 <section id="projects">
     <!-- dashboard:projects-heading -->
     <h2 class="section-title">Featured <span>Projects</span></h2>
-    <div class="project-filters" data-filters="PC, VR, Digital Twin, 2D, Multiplayer, Mobile" hidden></div>
+    <div class="project-filters" data-filters="PC, VR, Digital Twin, 2D, Multiplayer, Mobile" data-visible="3" data-more="See More" data-less="Show Less" hidden></div>
     <!-- /dashboard:projects-heading -->
     <div class="project-category" data-category="professional">
+        <!-- dashboard:category-professional -->
         <h3 class="category-title"><i class="ri-briefcase-4-line" aria-hidden="true"></i>Professional <span class="category-count"></span></h3>
+        <!-- /dashboard:category-professional -->
         <div class="projects-grid">
         <article class="project">
             <div class="project-thumb">
@@ -637,7 +650,9 @@
         <button type="button" class="btn btn-outline projects-toggle" hidden aria-expanded="false"></button>
     </div>
     <div class="project-category" data-category="personal">
+        <!-- dashboard:category-personal -->
         <h3 class="category-title"><i class="ri-user-heart-line" aria-hidden="true"></i>Personal <span class="category-count"></span></h3>
+        <!-- /dashboard:category-personal -->
         <div class="projects-grid">
         <article class="project">
             <div class="project-thumb">
@@ -817,7 +832,7 @@
     <!-- dashboard:contact -->
     <h2 class="section-title">Contact <span>Me</span></h2>
     <p class="section-subtitle">Have a project in mind or want to work together? Send me a message.</p>
-    <form action="https://formspree.io/f/xnqebkln" method="post">
+    <form action="https://formspree.io/f/xnqebkln" method="post" data-sending="Sending..." data-success="Thanks! Your message has been sent. I'll get back to you soon." data-error="Something went wrong. Please try again or reach me on LinkedIn.">
         <label class="sr-only" for="contact-name">Full Name</label>
         <input type="text" id="contact-name" name="Full Name" placeholder="Full Name" required autocomplete="name">
         <label class="sr-only" for="contact-email">Email Address</label>

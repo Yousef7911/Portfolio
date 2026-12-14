@@ -199,20 +199,16 @@
        STORE LINKS
     ========================= */
 
-    // Systems, layers and FORGE itself link to their Asset Store pages. One that is not out yet ('soon') goes blurry with
-    // the word Soon while its trigger is hovered, focused or tapped:
-    //  - a system card or a bridge chip: only its store icon, so the name stays readable while you read it
+    // Bridges, layers and FORGE itself link to their Asset Store pages (system cards don't). One that is not out yet
+    // ('soon') goes blurry with the word Soon while its trigger is hovered, focused or tapped:
+    //  - a bridge chip: only its store icon, so the name stays readable while you read it
     //  - a layer: its Store pill, which shows Soon on the layer
     //  - the FORGE button: the button itself
     const storeIcon = (cls, name) => name
         ? `<button type="button" class="${cls}" aria-label="${name} on the Unity Asset Store: coming soon"><i class="ri-store-2-line" aria-hidden="true"></i></button>`
         : `<i class="ri-store-2-line ${cls}" aria-hidden="true"></i>`
 
-    forge.querySelectorAll('a.forge-card').forEach(card => card.insertAdjacentHTML('beforeend', storeIcon('store-mark')))
     forge.querySelectorAll('.forge-chips a').forEach(chip => chip.insertAdjacentHTML('beforeend', storeIcon('chip-store')))
-    forge.querySelectorAll('.forge-card[data-store="soon"]').forEach(card => {
-        card.insertAdjacentHTML('beforeend', storeIcon('store-mark', card.querySelector('h4')?.textContent.trim() || 'This system'))
-    })
     forge.querySelectorAll('.forge-chips [data-store="soon"]').forEach(chip => {
         chip.insertAdjacentHTML('beforeend', storeIcon('chip-store', chip.textContent.trim() || 'This bridge'))
     })
@@ -1127,12 +1123,25 @@
             <button type="button" role="radio" data-mode="multi" aria-checked="false">Multiplayer</button>
         </div>`)
 
-    // The call that changes is highlighted: the method, and the Rpc that replaces it
+    // The call that changes is highlighted. data-mark (edited in the dashboard) names the text to highlight,
+    // and an empty one highlights nothing; without it, the method and the Rpc that replaces it are found
+    const highlight = (code, guess) => {
+        const text = code.textContent
+        const mark = code.hasAttribute('data-mark') ? code.dataset.mark : (text.match(guess) || [])[1] || ''
+        const at = mark ? text.indexOf(mark) : -1
+        // On a narrow screen long calls wrap after a dot or an opening bracket, not in the middle of a name
+        const part = value => {
+            const span = document.createElement('span')
+            span.textContent = value
+            return span.innerHTML.replace(/([.(])/g, '$1<wbr>')
+        }
+        code.innerHTML = at < 0 ? part(text) : `${part(text.slice(0, at))}<mark>${part(mark)}</mark>${part(text.slice(at + mark.length))}`
+    }
     rows.forEach(row => {
         const [single, multi] = row.querySelectorAll('code')
         if (!single || !multi) return
-        multi.innerHTML = multi.innerHTML.replace(/(\w+Rpc)(?=\()/, '<mark>$1</mark>')
-        single.innerHTML = single.innerHTML.replace(/\.(\w+)(?=\()/, '.<mark>$1</mark>')
+        highlight(multi, /(\w+Rpc)(?=\()/)
+        highlight(single, /\.(\w+)(?=\()/)
     })
 
     win.classList.add('is-live')

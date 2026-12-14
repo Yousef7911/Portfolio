@@ -17,7 +17,7 @@
     --bg-soft: #0e1626;
     --card: #0c1424;
     --border: rgba(148, 163, 184, 0.12);
-    --border-hover: rgba(56, 189, 248, 0.45);
+    --border-hover: color-mix(in srgb, var(--primary) 45%, transparent);
     --primary: #38bdf8;
     --accent: #22d3ee;
     --violet: #818cf8;
@@ -26,9 +26,9 @@
     --muted: #94a3b8;
     --placeholder: #64748b;
     --on-primary: #04121f;
-    --gradient: linear-gradient(135deg, #38bdf8, #22d3ee);
-    --tint: rgba(56, 189, 248, 0.12);
-    --tint-border: rgba(56, 189, 248, 0.22);
+    --gradient: linear-gradient(135deg, var(--primary), var(--accent));
+    --tint: color-mix(in srgb, var(--primary) 12%, transparent);
+    --tint-border: color-mix(in srgb, var(--primary) 22%, transparent);
     --ghost: rgba(148, 163, 184, 0.1);
     --ghost-hover: rgba(148, 163, 184, 0.2);
     --header-bg: rgba(7, 13, 26, 0.75);
@@ -36,11 +36,11 @@
     --input-bg: rgba(2, 6, 23, 0.6);
     --overlay: rgba(2, 6, 18, 0.8);
     --overlay-strong: rgba(2, 6, 18, 0.96);
-    --glow-1: rgba(56, 189, 248, 0.14);
-    --glow-2: rgba(129, 140, 248, 0.10);
-    --spotlight: rgba(56, 189, 248, 0.08);
+    --glow-1: color-mix(in srgb, var(--primary) 14%, transparent);
+    --glow-2: color-mix(in srgb, var(--violet) 10%, transparent);
+    --spotlight: color-mix(in srgb, var(--primary) 8%, transparent);
     --shadow: 0 2rem 5rem rgba(0, 0, 0, 0.45);
-    --shadow-btn: 0 1rem 3rem rgba(34, 211, 238, 0.25);
+    --shadow-btn: 0 1rem 3rem color-mix(in srgb, var(--accent) 25%, transparent);
     --success: #4ade80;
     --error: #f87171;
 
@@ -59,7 +59,7 @@
     --bg-soft: #ffffff;
     --card: #ffffff;
     --border: rgba(15, 23, 42, 0.09);
-    --border-hover: rgba(2, 132, 199, 0.4);
+    --border-hover: color-mix(in srgb, var(--primary) 40%, transparent);
     --primary: #0284c7;
     --accent: #0891b2;
     --violet: #6366f1;
@@ -68,9 +68,9 @@
     --muted: #526077;
     --placeholder: #94a3b8;
     --on-primary: #ffffff;
-    --gradient: linear-gradient(135deg, #0284c7, #0891b2);
-    --tint: rgba(2, 132, 199, 0.09);
-    --tint-border: rgba(2, 132, 199, 0.2);
+    --gradient: linear-gradient(135deg, var(--primary), var(--accent));
+    --tint: color-mix(in srgb, var(--primary) 9%, transparent);
+    --tint-border: color-mix(in srgb, var(--primary) 20%, transparent);
     --ghost: rgba(15, 23, 42, 0.05);
     --ghost-hover: rgba(15, 23, 42, 0.1);
     --header-bg: rgba(245, 247, 251, 0.8);
@@ -79,10 +79,10 @@
     --overlay: rgba(15, 23, 42, 0.55);
     --overlay-strong: rgba(15, 23, 42, 0.94);
     --glow-1: rgba(14, 165, 233, 0.12);
-    --glow-2: rgba(99, 102, 241, 0.08);
-    --spotlight: rgba(2, 132, 199, 0.06);
+    --glow-2: color-mix(in srgb, var(--violet) 8%, transparent);
+    --spotlight: color-mix(in srgb, var(--primary) 6%, transparent);
     --shadow: 0 1.6rem 4rem rgba(15, 23, 42, 0.1);
-    --shadow-btn: 0 1rem 2.6rem rgba(2, 132, 199, 0.25);
+    --shadow-btn: 0 1rem 2.6rem color-mix(in srgb, var(--primary) 25%, transparent);
     --success: #16a34a;
     --error: #dc2626;
 }
@@ -91,6 +91,38 @@
     --radius: 1.6rem;
     --header-h: 7.2rem;
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* Colours that follow a theme colour above until they are set on their own
+       (Theme & Colours in the dashboard writes overrides into index.html) */
+    --shimmer-1: var(--primary);
+    --shimmer-2: var(--violet);
+    --shimmer-3: var(--accent);
+    --caret: var(--primary);
+    --progress-start: var(--primary);
+    --progress-mid: var(--accent);
+    --progress-end: var(--violet);
+    --progress-spark: #fff;
+    --back-to-top-fill: var(--gradient);
+    --particle: var(--primary);
+    --particle-alt: var(--violet);
+    --particle-link: var(--accent);
+    --loader: var(--primary);
+    --media-btn-hover: var(--primary);
+    --on-color: #04121f;
+
+    /* The code window stays dark in both themes, like an editor */
+    --code-bg: #0b1120;
+    --code-bar: #111a2e;
+    --code-border: rgba(148, 163, 184, 0.18);
+    --code-text: #cbd5e1;
+    --code-after: #7dd3fc;
+    --code-arrow: #22d3ee;
+    --code-mark: #7dd3fc;
+    --code-mark-bg: rgba(56, 189, 248, 0.14);
+    --code-mark-after: #ffb27a;
+    --code-mark-after-bg: rgba(255, 138, 48, 0.16);
+    --code-label: #64748b;
+    --code-title: #94a3b8;
 }
 
 html {
@@ -282,7 +314,8 @@ section {
     border-bottom-color: var(--border);
 }
 
-/* Reading progress bar */
+/* Reading progress bar: a glowing cyan-to-violet line (the same blend as the project modal's
+   progress) with a bright spark riding its leading edge. --progress (0 to 1) is set on :root by script.js. */
 .header::after {
     content: '';
     position: absolute;
@@ -290,9 +323,41 @@ section {
     bottom: -1px;
     height: 2px;
     width: 100%;
-    background: var(--gradient);
+    border-radius: 0 99rem 99rem 0;
+    background: linear-gradient(90deg, var(--progress-start), var(--progress-mid) 55%, var(--progress-end));
+    box-shadow: 0 0 1rem color-mix(in srgb, var(--progress-mid) 55%, transparent);
     transform: scaleX(var(--progress, 0));
     transform-origin: left;
+    pointer-events: none;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    left: calc(var(--progress, 0) * 100%);
+    bottom: -3px;
+    z-index: 1;
+    width: 6px;
+    height: 6px;
+    margin-left: -6px;
+    border-radius: 50%;
+    background: var(--progress-spark);
+    box-shadow:
+        0 0 0.6rem 0.1rem var(--progress-end),
+        0 0 1.6rem 0.3rem color-mix(in srgb, var(--progress-end) 55%, transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.header.scrolled::before {
+    opacity: 1;
+}
+
+/* The reading progress line can be switched off in the dashboard (Effects & Behaviour) */
+.no-progress-bar .header::after,
+.no-progress-bar .header::before {
+    display: none;
 }
 
 .logo {
@@ -1271,7 +1336,7 @@ section {
     margin: -2.2rem 0 0 -2.2rem;
     border-radius: 50%;
     border: 3px solid rgba(255, 255, 255, 0.15);
-    border-top-color: #38bdf8;
+    border-top-color: var(--loader);
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.2s ease;
@@ -1333,9 +1398,9 @@ section {
 }
 
 .stage-btn:hover {
-    color: #04121f;
-    background: #38bdf8;
-    border-color: #38bdf8;
+    color: var(--on-color);
+    background: var(--media-btn-hover);
+    border-color: var(--media-btn-hover);
 }
 
 .stage-expand {
@@ -1685,9 +1750,9 @@ section {
 }
 
 .media-btn:hover {
-    color: #04121f;
-    background: #38bdf8;
-    border-color: #38bdf8;
+    color: var(--on-color);
+    background: var(--media-btn-hover);
+    border-color: var(--media-btn-hover);
 }
 
 .fs-controls .media-counter {
@@ -2007,220 +2072,7 @@ section {
     color: var(--muted);
 }
 
-/* Image gallery: a plain grid without JavaScript, a main image with a thumbnail strip with it */
-.forge-shots {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.6rem;
-}
-
-.forge-shots:not(.is-thumbs) img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 1.2rem;
-    border: 1px solid var(--border);
-}
-
-.forge-shots figcaption {
-    margin-top: 0.8rem;
-    font-size: 1.35rem;
-    color: var(--muted);
-}
-
-.forge-shots figcaption strong {
-    display: block;
-    color: var(--heading);
-}
-
-.shot-stage {
-    position: relative;
-    overflow: hidden;
-    border-radius: var(--radius);
-    border: 1px solid var(--border);
-    background-color: #060b17;
-    box-shadow: var(--shadow);
-}
-
-.shot-main {
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    cursor: zoom-in;
-}
-
-.shot-main img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    transition: opacity 0.25s ease;
-}
-
-.shot-main img.is-swapping {
-    opacity: 0.25;
-}
-
-.shot-arrow {
-    position: absolute;
-    top: 50%;
-    display: grid;
-    place-items: center;
-    width: 4.8rem;
-    height: 4.8rem;
-    border-radius: 50%;
-    font-size: 2.4rem;
-    color: #f8fafc;
-    background-color: rgba(7, 13, 26, 0.6);
-    border: 1px solid rgba(148, 163, 184, 0.25);
-    backdrop-filter: blur(6px);
-    transform: translateY(-50%);
-    transition: opacity 0.25s ease, background-color 0.25s ease;
-}
-
-.shot-arrow:hover {
-    background-color: rgba(7, 13, 26, 0.85);
-}
-
-.shot-arrow.prev {
-    left: 1.6rem;
-}
-
-.shot-arrow.next {
-    right: 1.6rem;
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .shot-stage .shot-arrow {
-        opacity: 0;
-    }
-
-    .shot-stage:hover .shot-arrow,
-    .shot-stage .shot-arrow:focus-visible {
-        opacity: 1;
-    }
-}
-
-.shot-bar {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 1.6rem;
-    margin-top: 1.6rem;
-}
-
-.shot-caption {
-    font-size: 1.5rem;
-    color: var(--muted);
-}
-
-.shot-caption strong {
-    margin-right: 0.6rem;
-    color: var(--heading);
-}
-
-.shot-count {
-    flex: none;
-    font-size: 1.3rem;
-    font-variant-numeric: tabular-nums;
-    color: var(--muted);
-}
-
-.forge-shots.is-thumbs {
-    grid-template-columns: repeat(6, 1fr);
-    gap: 1.2rem;
-    margin-top: 1.6rem;
-}
-
-.shot-thumb {
-    display: block;
-    width: 100%;
-    overflow: hidden;
-    text-align: left;
-    border-radius: 1rem;
-    border: 1px solid var(--border);
-    background-color: var(--card);
-    opacity: 0.6;
-    transition: opacity 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.shot-thumb:hover {
-    opacity: 0.9;
-}
-
-.shot-thumb[aria-current="true"] {
-    opacity: 1;
-    border-color: var(--primary);
-    box-shadow: 0 0 0 1px var(--primary);
-}
-
-.shot-thumb img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-}
-
-.shot-thumb span {
-    display: block;
-    padding: 0.7rem 1rem;
-    font-size: 1.25rem;
-    font-weight: 600;
-    color: var(--heading);
-}
-
-/* Full-size view */
-.shot-lightbox {
-    max-width: none;
-    max-height: none;
-    margin: auto;
-    padding: 0;
-    border: 0;
-    overflow: visible;
-    background: transparent;
-}
-
-.shot-lightbox::backdrop {
-    background-color: var(--overlay-strong);
-    backdrop-filter: blur(4px);
-}
-
-.shot-lightbox img {
-    display: block;
-    max-width: 94vw;
-    max-height: 84vh;
-    width: auto;
-    height: auto;
-    border-radius: 1.2rem;
-    box-shadow: 0 2rem 6rem rgba(0, 0, 0, 0.5);
-}
-
-.shot-lightbox p {
-    max-width: 94vw;
-    margin-top: 1.4rem;
-    text-align: center;
-    font-size: 1.5rem;
-    color: #cbd5e1;
-}
-
-.shot-lightbox p strong {
-    margin-right: 0.6rem;
-    color: #f8fafc;
-}
-
-.shot-lightbox .shot-arrow {
-    position: fixed;
-}
-
-.shot-lightbox .shot-close {
-    top: 3.2rem;
-    right: 2.4rem;
-    left: auto;
-}
-
 /* Shared sub-section headings */
-.forge-gallery,
 .forge-explorer,
 .forge-code {
     margin-top: 9rem;
@@ -2474,8 +2326,8 @@ section {
     margin: 0 auto;
     overflow: hidden;
     border-radius: 1.6rem;
-    background: #0b1120;
-    border: 1px solid rgba(148, 163, 184, 0.18);
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
     box-shadow: 0 2.4rem 6rem rgba(2, 6, 23, 0.35);
 }
 
@@ -2484,7 +2336,7 @@ section {
     align-items: center;
     gap: 0.7rem;
     padding: 1.2rem 1.6rem;
-    background: #111a2e;
+    background: var(--code-bar);
     border-bottom: 1px solid rgba(148, 163, 184, 0.12);
 }
 
@@ -2507,7 +2359,7 @@ section {
     margin-left: auto;
     font-size: 1.25rem;
     font-style: normal;
-    color: #94a3b8;
+    color: var(--code-title);
 }
 
 .code-rows {
@@ -2536,24 +2388,24 @@ section {
     font-weight: 600;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: #64748b;
+    color: var(--code-label);
 }
 
 .code-row code {
     font-family: Consolas, 'Courier New', monospace;
     font-size: 1.3rem;
     line-height: 1.5;
-    color: #cbd5e1;
+    color: var(--code-text);
     overflow-wrap: anywhere;
 }
 
 .code-row code:last-child {
-    color: #7dd3fc;
+    color: var(--code-after);
 }
 
 .code-row i {
     font-size: 1.6rem;
-    color: #22d3ee;
+    color: var(--code-arrow);
 }
 
 /* =========================
@@ -2655,24 +2507,73 @@ footer {
     font-size: 1.9rem;
 }
 
+/* Back to top: a round glass button whose gradient ring fills with the page's scroll
+   progress (--progress on :root). On hover or keyboard focus it fills with the accent
+   gradient and glows, like the solid buttons. */
 .back-to-top {
     position: fixed;
     right: 2.4rem;
     bottom: 2.4rem;
     z-index: 90;
-    width: 4.8rem;
-    height: 4.8rem;
+    width: 5.2rem;
+    height: 5.2rem;
     display: grid;
     place-items: center;
-    border-radius: 1.4rem;
+    border-radius: 50%;
     font-size: 2.2rem;
-    color: var(--on-primary);
-    background: var(--gradient);
-    box-shadow: var(--shadow-btn);
+    color: var(--primary);
+    background: var(--header-bg);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    backdrop-filter: blur(14px) saturate(1.2);
+    box-shadow:
+        inset 0 1px 0 var(--glass-edge, rgba(255, 255, 255, 0.12)),
+        0 1rem 2.8rem rgba(0, 0, 0, 0.3),
+        0 0 2.4rem color-mix(in srgb, var(--accent) 16%, transparent);
+    isolation: isolate;
+    overflow: hidden;
     opacity: 0;
     visibility: hidden;
-    transform: translateY(1.6rem);
-    transition: opacity 0.3s ease, transform 0.3s var(--ease), visibility 0.3s ease;
+    transform: translateY(1.6rem) scale(0.9);
+    transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease,
+        transform 0.4s var(--ease),
+        color 0.3s ease,
+        box-shadow 0.3s var(--ease);
+}
+
+/* Progress ring on a faint track, masked down to a 2px band at the edge */
+.back-to-top::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background:
+        conic-gradient(var(--progress-start), var(--progress-mid) calc(var(--progress, 0) * 0.5turn), var(--progress-end) calc(var(--progress, 0) * 1turn), transparent 0),
+        var(--tint-border);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+    pointer-events: none;
+}
+
+/* Gradient fill that fades in on hover, with the solid buttons' sheen sweeping across */
+.back-to-top::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background:
+        linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%) -8rem 0 / 200% 100% no-repeat,
+        var(--back-to-top-fill);
+    opacity: 0;
+    transition: opacity 0.3s ease, background-position 0.8s var(--ease);
+    pointer-events: none;
+}
+
+.back-to-top i {
+    transition: transform 0.4s var(--ease);
 }
 
 .back-to-top.visible {
@@ -2681,8 +2582,35 @@ footer {
     transform: none;
 }
 
-.back-to-top:hover {
-    transform: translateY(-0.3rem);
+.back-to-top:hover,
+.back-to-top:focus-visible {
+    color: var(--on-primary);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.25),
+        var(--shadow-btn),
+        0 0 3.2rem color-mix(in srgb, var(--accent) 40%, transparent);
+    transform: translateY(-0.4rem);
+}
+
+.back-to-top:hover::after,
+.back-to-top:focus-visible::after {
+    opacity: 1;
+    background-position: 3rem 0, 0 0;
+}
+
+.back-to-top:hover i,
+.back-to-top:focus-visible i {
+    transform: translateY(-0.2rem);
+}
+
+.back-to-top:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+.back-to-top:active {
+    transform: translateY(-0.1rem) scale(0.94);
+    transition-duration: 0.1s;
 }
 
 /* =========================
@@ -2835,35 +2763,6 @@ footer {
         transform: rotate(90deg);
         justify-self: start;
     }
-
-    .forge-shots {
-        grid-template-columns: 1fr;
-    }
-
-    /* Thumbnails scroll sideways instead of shrinking */
-    .forge-shots.is-thumbs {
-        grid-template-columns: none;
-        grid-auto-flow: column;
-        grid-auto-columns: 38%;
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        padding-bottom: 0.6rem;
-    }
-
-    .shot-thumb {
-        scroll-snap-align: start;
-    }
-
-    .shot-bar {
-        flex-direction: column;
-        gap: 0.4rem;
-    }
-
-    .shot-arrow {
-        width: 4rem;
-        height: 4rem;
-        font-size: 2rem;
-    }
 }
 
 @media (max-width: 480px) {
@@ -2928,7 +2827,10 @@ footer {
 
     .back-to-top {
         right: 1.6rem;
-        bottom: 1.6rem;
+        bottom: max(1.6rem, env(safe-area-inset-bottom));
+        width: 5rem;
+        height: 5rem;
+        font-size: 2rem;
     }
 }
 

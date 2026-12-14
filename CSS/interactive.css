@@ -1299,7 +1299,7 @@
 
 #modalTags span[role="button"]:hover,
 #modalTags span[role="button"]:focus-visible {
-    color: #04121f;
+    color: var(--on-color);
     background: var(--pc);
     border-color: var(--pc);
 }
@@ -1503,7 +1503,7 @@
 
 #skills .skill-group:hover h3 i {
     transform: rotate(-8deg) scale(1.08);
-    color: #04121f;
+    color: var(--on-color);
     background: var(--g);
     box-shadow: 0 0 2.4rem color-mix(in srgb, var(--g) 55%, transparent);
 }
@@ -1544,7 +1544,7 @@
 }
 
 #skills .skill:hover {
-    color: #04121f;
+    color: var(--on-color);
     background: var(--g);
     border-color: var(--g);
     box-shadow: 0 0.8rem 2rem color-mix(in srgb, var(--g) 40%, transparent);
@@ -1556,7 +1556,7 @@
 }
 
 #skills .skill.has-projects .skill-count {
-    color: #04121f;
+    color: var(--on-color);
     background: var(--g);
 }
 
@@ -1634,7 +1634,7 @@
 }
 
 #skills.is-searching .skill.is-match {
-    color: #04121f;
+    color: var(--on-color);
     background: var(--g);
     border-color: var(--g);
     box-shadow: 0 0 1.6rem color-mix(in srgb, var(--g) 55%, transparent);
