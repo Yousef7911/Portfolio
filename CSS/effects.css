@@ -27,6 +27,14 @@
     opacity: 1;
 }
 
+/* Looping animations wait while their part of the page is off screen (effects.js adds the class) */
+.fx-offscreen,
+.fx-offscreen *,
+.fx-offscreen *::before,
+.fx-offscreen *::after {
+    animation-play-state: paused !important;
+}
+
 /* =========================
    HEADER: SLIDING NAV INDICATOR
 ========================= */

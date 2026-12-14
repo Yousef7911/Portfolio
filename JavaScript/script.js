@@ -40,12 +40,24 @@ function getStoredTheme() {
     }
 }
 
-function applyTheme(theme, animate) {
-    if (animate) {
-        root.classList.add('theme-transition')
-        setTimeout(() => root.classList.remove('theme-transition'), 450)
+// Switching themes animates a snapshot of the page instead of fading the colours of every element (that meant
+// thousands of transitions at once, and a stutter). The new theme spreads out in a circle from where it was
+// switched (the toggle). Browsers without view transitions, or visitors who prefer less motion, switch at once.
+function applyTheme(theme, animate, from = null) {
+    if (animate && document.startViewTransition && !reduceMotion) {
+        const rect = (from || themeToggle).getBoundingClientRect()
+        const x = rect.width ? rect.left + rect.width / 2 : innerWidth / 2
+        const y = rect.height ? rect.top + rect.height / 2 : innerHeight / 2
+        root.style.setProperty('--vt-x', `${x}px`)
+        root.style.setProperty('--vt-y', `${y}px`)
+        root.style.setProperty('--vt-r', `${Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))}px`)
+        document.startViewTransition(() => setTheme(theme))
+        return
     }
+    setTheme(theme)
+}
 
+function setTheme(theme) {
     root.dataset.theme = theme
     themeToggle.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`)
     // The browser bar takes the page background of the theme (it can be changed in the dashboard)
@@ -60,7 +72,7 @@ if (!siteOn('themeToggle')) themeToggle.hidden = true
 
 themeToggle.addEventListener('click', () => {
     const next = root.dataset.theme === 'dark' ? 'light' : 'dark'
-    applyTheme(next, true)
+    applyTheme(next, true, themeToggle)
     try {
         localStorage.setItem('theme', next)
     } catch {}
@@ -182,14 +194,14 @@ const sections = [...navLinks]
     .map(link => document.querySelector(link.getAttribute('href')))
     .filter(Boolean)
 
+// Runs once per frame while scrolling, so it reads the layout first and only then writes, and writes only what
+// changed. --progress goes on the two elements that draw it (the header line and the back-to-top ring): set on
+// <html> it made the browser restyle the whole page on every frame.
+let lastSection = null
+
 function onScroll() {
     const scrollY = window.scrollY
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight
-
-    header.classList.toggle('scrolled', scrollY > 20)
-    document.documentElement.style.setProperty('--progress',maxScroll > 0 ? Math.min(scrollY / maxScroll, 1) : 0)
-    backToTop.classList.toggle('visible', siteOn('backToTop') && scrollY > window.innerHeight * 0.8)
-
     const probe = scrollY + window.innerHeight * 0.35
     let current = sections[0]
     sections.forEach(section => {
@@ -199,6 +211,14 @@ function onScroll() {
         current = sections[sections.length - 1]
     }
 
+    const progress = maxScroll > 0 ? Math.min(scrollY / maxScroll, 1).toFixed(4) : '0'
+    header.style.setProperty('--progress', progress)
+    backToTop.style.setProperty('--progress', progress)
+    header.classList.toggle('scrolled', scrollY > 20)
+    backToTop.classList.toggle('visible', siteOn('backToTop') && scrollY > window.innerHeight * 0.8)
+
+    if (!current || current === lastSection) return
+    lastSection = current
     navLinks.forEach(link => {
         const active = link.getAttribute('href') === `#${current.id}`
         link.classList.toggle('active', active)

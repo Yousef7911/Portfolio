@@ -518,14 +518,28 @@
         const cards = [...line.querySelectorAll('.card')]
 
         // The line draws down to a point 65% of the way down the screen, lighting each role as it passes
+        // All the measuring first, then all the writing, so the browser lays the page out once per frame
         onScroll(() => {
             const rect = line.getBoundingClientRect()
+            const tops = cards.map(card => card.getBoundingClientRect().top)
             const probe = innerHeight * 0.65
             line.style.setProperty('--line', clamp((probe - rect.top) / rect.height, 0, 1).toFixed(3))
-            cards.forEach(card => {
-                card.classList.toggle('lit', card.getBoundingClientRect().top + 32 <= probe)
-            })
+            cards.forEach((card, i) => card.classList.toggle('lit', tops[i] + 32 <= probe))
         })
+    }
+
+    /* =========================
+       PAUSE WHAT IS OFF SCREEN
+       Looping CSS animations (the FORGE diagram's tiles, the shimmering titles, the hero's orbits) keep the
+       browser busy every frame even where nobody can see them, so they pause until their part scrolls back in.
+    ========================= */
+
+    function pauseOffscreen() {
+        const parts = document.querySelectorAll('main > section, footer, .home-img, .forge-stack, .forge-overview, .forge-explorer, .forge-code, .forge-demos, .about-img')
+        const watcher = new IntersectionObserver(entries => {
+            entries.forEach(entry => entry.target.classList.toggle('fx-offscreen', !entry.isIntersecting))
+        }, { rootMargin: '150px 0px' })
+        parts.forEach(part => watcher.observe(part))
     }
 
     /* =========================
@@ -535,6 +549,7 @@
     heroPicture()
     if (on('navIndicator')) navIndicator()
     revealExtras()
+    pauseOffscreen()
 
     if (motion) {
         if (on('particles')) ambientField()

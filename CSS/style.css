@@ -143,12 +143,25 @@ body {
     overflow-x: hidden;
 }
 
-/* Smoothly cross-fade colors only while the theme is switching */
-html.theme-transition,
-html.theme-transition *,
-html.theme-transition *::before,
-html.theme-transition *::after {
-    transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease !important;
+/* Theme switch (script.js): the browser snapshots the page and the new theme spreads out in a circle from the
+   toggle, drawn by the GPU. --vt-x / --vt-y are the toggle's centre and --vt-r reaches the farthest corner. */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+    animation: themeReveal 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes themeReveal {
+    from {
+        clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 0));
+    }
+    to {
+        clip-path: circle(var(--vt-r, 150%) at var(--vt-x, 50%) var(--vt-y, 0));
+    }
 }
 
 body.no-scroll {
@@ -315,7 +328,7 @@ section {
 }
 
 /* Reading progress bar: a glowing cyan-to-violet line (the same blend as the project modal's
-   progress) with a bright spark riding its leading edge. --progress (0 to 1) is set on :root by script.js. */
+   progress) with a bright spark riding its leading edge. --progress (0 to 1) is set on the header by script.js. */
 .header::after {
     content: '';
     position: absolute;
@@ -2508,7 +2521,7 @@ footer {
 }
 
 /* Back to top: a round glass button whose gradient ring fills with the page's scroll
-   progress (--progress on :root). On hover or keyboard focus it fills with the accent
+   progress (--progress, set on the button by script.js). On hover or keyboard focus it fills with the accent
    gradient and glows, like the solid buttons. */
 .back-to-top {
     position: fixed;
